@@ -1,0 +1,9 @@
+# Contexto local do Claude (não versionar)
+CLAUDE.md
+CLAUDE.local.md
+.claude/
+.env
+
+
+# IDE (IntelliJ)
+.idea/
