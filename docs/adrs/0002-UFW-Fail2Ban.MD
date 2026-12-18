@@ -6,6 +6,6 @@ Também configurei o root para não ser acessível por chave mais e para impedir
 
 E por fim configurei o Fail2Ban para capturar e proteger a VM de ataques de força bruta (mesmo que o login seja por SSH), para adicionar uma camada de proteção a mais e ter uma maior confiabilidade no servidor. Além de bloquear bots e servir de ajuda para os jails do NGinx
 
-
+-- Nao da para logar sem ser por SSH, senha está desabilitada
 
 
