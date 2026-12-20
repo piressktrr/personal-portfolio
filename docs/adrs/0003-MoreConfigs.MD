@@ -14,3 +14,5 @@ Json de stdout de escrita do container configurado + acess log do nginx no stdou
 Daemon do docker configurado na VM com rotação de logs e live-restore para containeres ficarem rodando quando o docker reniciar em uma atualização
 
 Criação de um SWAP de 2gb na vm como disco temporário.
+
+/api/ do nginx repassa para o app, o resto serve os arquivos do vite com`try_files $uri $uri/ /index.html`
