@@ -170,7 +170,7 @@ export const en: Recursos = {
       baixarCurriculo: 'Download résumé',
     },
     sobre: {
-      texto:
+      paragrafos: [
         'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus, posuere velit aliquet. Donec ullamcorper nulla non metus auctor fringilla. Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
       foraDoTerminal: 'Music, games and books away from the terminal.',
       lerTrajetoria: 'Read the full story',

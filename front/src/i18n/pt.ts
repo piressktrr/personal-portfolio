@@ -171,7 +171,7 @@ export const pt = {
       baixarCurriculo: 'Baixar currículo',
     },
     sobre: {
-      texto:
+      paragrafos: [
         'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus, posuere velit aliquet. Donec ullamcorper nulla non metus auctor fringilla. Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
       foraDoTerminal: 'Música, jogos e livros fora do terminal.',
       lerTrajetoria: 'Ler a trajetória completa',
