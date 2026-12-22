@@ -84,6 +84,36 @@ export const pt = {
   provisorio: {
     emConstrucao: 'Conteúdo desta seção entra na próxima etapa.',
   },
+  blogPagina: {
+    categoria: 'Categoria',
+    todas: 'todas',
+    categorias: {
+      backend: 'backend',
+      infraestrutura: 'infraestrutura',
+      ia: 'i.a',
+      'banco-de-dados': 'banco de dados',
+      outros: 'outros',
+    },
+    resultado_one: '{{count}} post',
+    resultado_other: '{{count}} posts',
+    vazio: 'Ainda não há posts nesta categoria.',
+    minutosLeitura: '{{minutos}} min de leitura',
+    lerPost: 'Ler post',
+    lerPostRotulo: 'Ler post: {{titulo}}',
+    carregarMais: 'Carregar mais posts',
+    proximoPost: 'Próximo post',
+    postAnterior: 'Post anterior',
+    copiar: 'copiar',
+    copiado: 'copiado',
+    naoCopiou: 'não copiou',
+    copiarRotulo: 'Copiar o código de {{arquivo}}',
+    codigoRotulo: 'Código de {{arquivo}}',
+    imagem: 'imagem',
+    gif: 'gif',
+    ampliar: 'clique para ampliar',
+    ampliarRotulo: 'Ampliar: {{alt}}',
+    fecharMidia: 'Fechar mídia ampliada',
+  },
 }
 
 /** Formato dos textos: o inglês precisa ter as mesmas chaves. */
