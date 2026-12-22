@@ -29,9 +29,14 @@ export function ListaPosts({ posts }: { posts: PostResumo[] }) {
       <ul ref={lista}>
         {posts.slice(0, visiveis).map((post, i) => (
           <li key={post.slug}>
-            <Surgir ordem={i % POR_VEZ}>
+            {/* Os primeiros aparecem na hora; só os de "carregar mais" surgem. */}
+            {i < POR_VEZ ? (
               <CardPost post={post} />
-            </Surgir>
+            ) : (
+              <Surgir ordem={i % POR_VEZ}>
+                <CardPost post={post} />
+              </Surgir>
+            )}
           </li>
         ))}
       </ul>

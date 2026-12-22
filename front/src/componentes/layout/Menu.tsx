@@ -1,5 +1,5 @@
 import { Menu as IconeMenu } from 'lucide-react'
-import { useState } from 'react'
+import { lazy, Suspense, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { BotaoIcone } from '@/componentes/ui/BotaoIcone'
 import { Assinatura } from '@/componentes/marca/Assinatura'
@@ -9,8 +9,10 @@ import { BotaoSom } from './BotaoSom'
 import { BotaoTema } from './BotaoTema'
 import { ItemMenu } from './ItemMenu'
 import { LinkComplemento } from './LinkComplemento'
-import { MenuCelular } from './MenuCelular'
 import { SeletorIdioma } from './SeletorIdioma'
+
+/** Só é baixado no primeiro toque no botão do menu. */
+const MenuCelular = lazy(() => import('./MenuCelular').then((m) => ({ default: m.MenuCelular })))
 
 /**
  * Menu fixo (DESIGN.md, seção 7). Desktop (≥1200px): faixa de cima com assinatura,
@@ -21,6 +23,13 @@ export function Menu() {
   const { t } = useTranslation()
   const ativa = useSecaoAtiva(SECOES)
   const [aberto, setAberto] = useState(false)
+  // Depois de aberto uma vez, continua montado para a animação de fechar.
+  const [jaAbriu, setJaAbriu] = useState(false)
+
+  function abrir() {
+    setJaAbriu(true)
+    setAberto(true)
+  }
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 bg-fundo">
@@ -62,11 +71,15 @@ export function Menu() {
       {/* Celular e tablet */}
       <div className="flex h-[74px] items-center justify-between border-b border-borda px-5 md:px-10 lg:hidden">
         <Assinatura comLink />
-        <BotaoIcone aria-label={t('menu.abrir')} aria-expanded={aberto} onClick={() => setAberto(true)}>
+        <BotaoIcone aria-label={t('menu.abrir')} aria-expanded={aberto} onClick={abrir}>
           <IconeMenu aria-hidden />
         </BotaoIcone>
       </div>
-      <MenuCelular aberto={aberto} aoMudar={setAberto} ativa={ativa} />
+      {jaAbriu && (
+        <Suspense>
+          <MenuCelular aberto={aberto} aoMudar={setAberto} ativa={ativa} />
+        </Suspense>
+      )}
     </header>
   )
 }

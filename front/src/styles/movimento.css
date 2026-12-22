@@ -46,7 +46,7 @@
 }
 .boot-linha-visivel .boot-ok {
   opacity: 1;
-  transition: opacity var(--movimento-instantaneo) linear 750ms;
+  transition: opacity 0s 750ms;
 }
 .boot .boot-pular {
   position: absolute;
