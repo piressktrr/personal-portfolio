@@ -1,27 +1,34 @@
 import { ArrowRight } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+import { DemoBilheteria, DemoServidorComFila } from '@/componentes/demos'
 import { BadgeStatus } from '@/componentes/ui/BadgeStatus'
 import { estilosBotao } from '@/componentes/ui/estilos-botao'
 import { Tag } from '@/componentes/ui/Tag'
 import type { ProjetoExemplo } from '@/dados/exemplos-inicio'
 import { cn } from '@/lib/cn'
+import { DECODIFICAR_CARD, TextoDecodificado, useDecodificar } from '@/movimento'
+
+const DEMOS = { bilheteria: DemoBilheteria, 'servidor-fila': DemoServidorComFila }
 
 /**
  * Card de projeto (DESIGN.md, seção 7): texto + status + progresso (RN-08) + tags + "Ver código".
- * Com simulação, o espaço da demo fica à direita (abaixo no celular); quem entrega a demo é a frente "demos".
+ * Com simulação, a demo fica à direita (abaixo no celular).
  */
 export function CardProjeto({ projeto }: { projeto: ProjetoExemplo }) {
   const { t } = useTranslation()
   const titulo = t(`inicio.projetos.itens.${projeto.id}.titulo`)
   const idTitulo = `projeto-${projeto.id}`
   const [principal, ...outras] = projeto.tags
+  const Demo = projeto.demo && DEMOS[projeto.demo]
+  const { eventos, controle } = useDecodificar(DECODIFICAR_CARD)
 
   return (
     <article
+      {...eventos}
       aria-labelledby={idTitulo}
       className={cn(
-        'grid gap-8 border border-borda bg-superficie p-5 md:p-8',
-        projeto.demo && 'lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1fr)] lg:gap-10',
+        'grid gap-8 border border-borda bg-superficie p-5 transition-colors duration-(--movimento-rapido) active:border-destaque md:p-8',
+        Demo && 'lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1fr)] lg:gap-10',
       )}
     >
       <div className="flex flex-col gap-5">
@@ -35,7 +42,7 @@ export function CardProjeto({ projeto }: { projeto: ProjetoExemplo }) {
         </div>
 
         <h3 id={idTitulo} className="t-titulo-l max-w-[16ch] text-texto max-md:text-[2rem]">
-          {titulo}
+          <TextoDecodificado texto={titulo} controle={controle} />
         </h3>
         <p className="t-corpo-s max-w-[56ch] text-texto-suave">{t(`inicio.projetos.itens.${projeto.id}.descricao`)}</p>
 
@@ -81,9 +88,10 @@ export function CardProjeto({ projeto }: { projeto: ProjetoExemplo }) {
         </a>
       </div>
 
-      {projeto.demo && (
-        /* Espaço da simulação; a revisão encaixa aqui o componente da frente "demos". */
-        <div data-slot="demo-projeto" data-demo={projeto.demo} className="min-h-[280px] border border-borda bg-fundo" />
+      {Demo && (
+        <div data-slot="demo-projeto" className="min-w-0">
+          <Demo />
+        </div>
       )}
     </article>
   )

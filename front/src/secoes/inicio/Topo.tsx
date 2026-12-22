@@ -1,12 +1,14 @@
 import { ArrowRight } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+import { FiguraAscii } from '@/ascii/FiguraAscii'
 import { estilosBotao } from '@/componentes/ui/estilos-botao'
 import { site } from '@/dados/site'
+import { fimDoBoot } from '@/movimento'
 import { LinkCurriculo } from './LinkCurriculo'
 
 /**
  * Topo da página principal: foto + nome, a frase em duas fontes, a subfrase e os botões.
- * À direita fica o espaço da figura em ASCII (mascotes), que a frente "ascii" preenche.
+ * À direita, a figura em ASCII (mascotes) se monta quando a abertura termina.
  */
 export function Topo() {
   const { t } = useTranslation()
@@ -39,7 +41,7 @@ export function Topo() {
             {frase.map((linha) => (
               <span key={linha.destaque} className="flex flex-wrap items-baseline gap-x-3 md:gap-x-4">
                 <span className="t-display-l">{linha.texto}</span>{' '}
-                <span className="t-serif-destaque text-destaque">{linha.destaque}</span>
+                <span className="t-serif-destaque brilho text-destaque">{linha.destaque}</span>
               </span>
             ))}
           </h1>
@@ -55,8 +57,9 @@ export function Topo() {
           </div>
         </div>
 
-        {/* Espaço reservado para a figura em ASCII; quem preenche é a frente "ascii". */}
-        <div data-slot="figura-ascii" aria-hidden className="hidden min-h-[420px] lg:block" />
+        <div data-slot="figura-ascii" className="hidden justify-self-center lg:block lg:w-[363px]">
+          <FiguraAscii quando={fimDoBoot} />
+        </div>
       </div>
     </section>
   )
