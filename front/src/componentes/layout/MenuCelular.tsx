@@ -43,7 +43,7 @@ export function MenuCelular({ aberto, aoMudar, ativa }: MenuCelularProps) {
           </div>
 
           <nav aria-label={t('menu.rotuloComplementos')} className="flex gap-6 border border-borda px-4 py-3">
-            <LinkComplemento para="/sobre" texto={t('menu.sobreMim')} aoClicar={fechar} />
+            <LinkComplemento para="/sobre" texto={t('menu.trajetoria')} aoClicar={fechar} />
             <LinkComplemento para="/blog" texto={t('menu.blog')} aoClicar={fechar} />
           </nav>
 

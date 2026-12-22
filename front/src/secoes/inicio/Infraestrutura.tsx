@@ -21,7 +21,7 @@ export function Infraestrutura() {
         {(estados) => renderizarNos(estados, t('inicio.infraestrutura.rotuloCaminho'))}
       </CaminhoAnimado>
 
-      <ul aria-label={t('inicio.infraestrutura.rotuloSeguranca')} className="flex flex-wrap gap-3">
+      <ul aria-label={t('inicio.infraestrutura.rotuloSeguranca')} className="flex flex-col gap-3 md:flex-row md:flex-wrap">
         {SELOS.map((selo) => (
           <li
             key={selo.chave}
@@ -35,8 +35,8 @@ export function Infraestrutura() {
         ))}
       </ul>
 
-      <div className="flex flex-col gap-6 self-start border border-borda bg-superficie p-5 md:flex-row md:items-start md:gap-10 md:p-6">
-        <dl aria-label={t('inicio.infraestrutura.lighthouse.titulo')} className="grid grid-cols-2 gap-6 sm:grid-cols-4">
+      <div className="flex flex-col gap-6 border border-borda bg-superficie p-5 max-md:items-center md:flex-row md:items-start md:gap-10 md:self-start md:p-6">
+        <dl aria-label={t('inicio.infraestrutura.lighthouse.titulo')} className="grid grid-cols-2 gap-x-10 gap-y-6 sm:grid-cols-4 sm:gap-6">
           {LIGHTHOUSE.map((item) => (
             <div key={item.chave} className="flex flex-col-reverse items-center gap-2">
               <dt className="t-mono-micro text-texto-suave">{t(`inicio.infraestrutura.lighthouse.${item.chave}`)}</dt>

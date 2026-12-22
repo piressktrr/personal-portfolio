@@ -62,7 +62,7 @@ export function CaminhoComMotion({ quantidade, children }: CaminhoAnimadoProps) 
         vertical,
         altura: base.height,
         pontos: nos.map((r) => ({
-          x: vertical ? r.left - base.left + Math.min(30, r.width / 2) : r.left - base.left + r.width / 2,
+          x: r.left - base.left + r.width / 2,
           y: r.top - base.top + r.height / 2,
         })),
       })

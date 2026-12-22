@@ -8,6 +8,8 @@ export const en: Recursos = {
   },
   geral: {
     pularParaConteudo: 'Skip to content',
+    sincronizacao: 'Synced with GitHub every Monday · last: {{data}}',
+    inicio: 'home',
     abreEmNovaAba: '(opens in a new tab)',
   },
   menu: {
@@ -16,7 +18,7 @@ export const en: Recursos = {
     portfolio: 'Portfolio',
     abrir: 'Open menu',
     fechar: 'Close menu',
-    sobreMim: 'About me',
+    trajetoria: 'My story',
     blog: 'Blog',
     idioma: 'Language',
     mudarParaClaro: 'Switch to light theme',
@@ -74,7 +76,6 @@ export const en: Recursos = {
     voltarInicio: 'Back to the start',
   },
   rodape: {
-    sincronizacao: 'Synced with GitHub every week · last sync: {{data}}',
     email: 'email',
     linkedin: 'linkedin',
     rotuloLinks: 'Contacts',
@@ -208,7 +209,6 @@ export const en: Recursos = {
         },
       },
     },
-    sincronizacao: 'Synced with GitHub every Monday · last: {{data}}',
     formacao: {
       itens: {
         graduacao: {
@@ -354,7 +354,7 @@ export const en: Recursos = {
     fecharMidia: 'Close enlarged media',
   },
   sobrePagina: {
-    titulo: 'About me',
+    titulo: 'My story',
     foto: 'photo of Pedro',
     legendaFoto: 'Photo · coming last',
     trajetoria: {

@@ -1,7 +1,7 @@
 import { PROJETOS } from '@/dados/exemplos-inicio'
 import { Surgir } from '@/movimento'
 import { CardProjeto } from './CardProjeto'
-import { NotaSincronizacao } from './NotaSincronizacao'
+import { NotaSincronizacao } from '@/componentes/ui/NotaSincronizacao'
 
 /** 03 · Projetos: cards na ordem de destaque e a nota de sincronização semanal. */
 export function Projetos() {

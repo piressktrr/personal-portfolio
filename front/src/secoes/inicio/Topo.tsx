@@ -57,7 +57,7 @@ export function Topo() {
           </div>
         </div>
 
-        <div data-slot="figura-ascii" className="hidden justify-self-center lg:block lg:w-[363px]">
+        <div data-slot="figura-ascii" className="w-[230px] justify-self-center lg:w-[363px]">
           <FiguraAscii quando={fimDoBoot} />
         </div>
       </div>

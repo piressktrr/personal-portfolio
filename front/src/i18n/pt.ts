@@ -9,6 +9,8 @@ export const pt = {
   },
   geral: {
     pularParaConteudo: 'Pular para o conteúdo',
+    sincronizacao: 'Sincronizado com o GitHub toda segunda · último: {{data}}',
+    inicio: 'início',
     abreEmNovaAba: '(abre em nova aba)',
   },
   menu: {
@@ -17,7 +19,7 @@ export const pt = {
     portfolio: 'Portfólio',
     abrir: 'Abrir menu',
     fechar: 'Fechar menu',
-    sobreMim: 'Sobre mim',
+    trajetoria: 'Trajetória',
     blog: 'Blog',
     idioma: 'Idioma',
     mudarParaClaro: 'Mudar para o tema claro',
@@ -75,7 +77,6 @@ export const pt = {
     voltarInicio: 'Voltar para o início',
   },
   rodape: {
-    sincronizacao: 'Sincronizado com o GitHub toda semana · último sync: {{data}}',
     email: 'e-mail',
     linkedin: 'linkedin',
     rotuloLinks: 'Contatos',
@@ -209,7 +210,6 @@ export const pt = {
         },
       },
     },
-    sincronizacao: 'Sincronizado com o GitHub toda segunda · último: {{data}}',
     formacao: {
       itens: {
         graduacao: {
@@ -355,7 +355,7 @@ export const pt = {
     fecharMidia: 'Fechar mídia ampliada',
   },
   sobrePagina: {
-    titulo: 'Sobre mim',
+    titulo: 'Trajetória',
     foto: 'foto do Pedro',
     legendaFoto: 'Foto · chega por último',
     trajetoria: {

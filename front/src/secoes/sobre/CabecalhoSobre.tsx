@@ -12,7 +12,7 @@ interface CabecalhoSobreProps {
 export function CabecalhoSobre({ id, titulo, destaque, nivel = 2 }: CabecalhoSobreProps) {
   const Titulo = nivel === 1 ? 'h1' : 'h2'
   return (
-    <Titulo id={id} className="flex flex-wrap items-baseline gap-x-4 gap-y-1 pt-2">
+    <Titulo id={id} className="flex flex-wrap items-baseline gap-x-4 gap-y-1 pt-2 max-md:[&>span]:leading-[1.05]">
       <TituloDigitado
         partes={[
           { texto: titulo, className: 't-display-l text-texto' },

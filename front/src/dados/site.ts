@@ -13,8 +13,8 @@ export const site = {
     githubRotulo: 'github.com/piressktrr',
     linkedin: 'https://www.linkedin.com/in/pedro-henrique-pires-a4925330b/',
   },
-  /** Data provisória do último sync com o GitHub; depois vem da API (RN-07). */
-  ultimoSync: '2026-12-20',
+  /** Data provisória do último sync com o GitHub (sempre uma segunda); depois vem da API (RN-07). */
+  ultimoSync: '2026-12-21',
 } as const
 
 /** Currículo provisório, um PDF por idioma. */

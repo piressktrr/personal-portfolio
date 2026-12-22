@@ -41,7 +41,7 @@ export function CardProjeto({ projeto }: { projeto: ProjetoExemplo }) {
           </BadgeStatus>
         </div>
 
-        <h3 id={idTitulo} className="t-titulo-l max-w-[16ch] text-texto max-md:text-[2rem]">
+        <h3 id={idTitulo} className="t-titulo-l max-w-[22ch] text-texto max-md:text-[2rem]">
           <TextoDecodificado texto={titulo} controle={controle} />
         </h3>
         <p className="t-corpo-s max-w-[56ch] text-texto-suave">{t(`inicio.projetos.itens.${projeto.id}.descricao`)}</p>

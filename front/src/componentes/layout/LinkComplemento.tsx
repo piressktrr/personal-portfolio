@@ -1,6 +1,6 @@
 import { Link } from 'react-router'
 
-/** Link de complemento ("+ Sobre mim", "+ Blog"): páginas separadas do portfólio. */
+/** Link de complemento ("+ Trajetória", "+ Blog"): páginas separadas do portfólio. */
 export function LinkComplemento({ para, texto, aoClicar }: { para: string; texto: string; aoClicar?: () => void }) {
   return (
     <Link

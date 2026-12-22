@@ -5,8 +5,8 @@ import { Rolavel } from '@/componentes/ui/Rolavel'
 import { GITHUB, HEATMAP } from '@/dados/exemplos-inicio'
 import { cn } from '@/lib/cn'
 import { useVisto } from '@/movimento'
-import { NotaSincronizacao } from './NotaSincronizacao'
-import { dataCurta, localeDe } from './utils'
+import { NotaSincronizacao } from '@/componentes/ui/NotaSincronizacao'
+import { dataCurta, localeDe } from '@/lib/datas'
 
 const NIVEL = ['bg-borda', 'bg-heat-1', 'bg-heat-2', 'bg-heat-3', 'bg-heat-4'] as const
 
@@ -80,11 +80,11 @@ export function GitHub() {
           </p>
         </div>
 
-        <dl className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <dl className="grid grid-cols-2 gap-3 lg:grid-cols-4">
           {numeros.map((n) => (
-            <div key={n.rotulo} className="flex flex-col gap-2 border border-borda p-4">
+            <div key={n.rotulo} className="flex flex-col gap-2 border border-borda p-3 md:p-4">
               <dt className="t-mono-micro text-texto-suave">{n.rotulo}</dt>
-              <dd className="t-titulo-l text-texto max-md:text-[2rem]">{n.valor}</dd>
+              <dd className="t-titulo-l text-texto max-md:text-[1.875rem]">{n.valor}</dd>
               <dd className="t-mono-micro text-texto-suave">{n.nota}</dd>
             </div>
           ))}

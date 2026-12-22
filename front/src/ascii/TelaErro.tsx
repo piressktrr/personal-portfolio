@@ -15,7 +15,7 @@ interface TelaErroProps {
 /** Estrutura das telas 404 e 50X: ilustração à esquerda (acima, no celular) e o texto à direita. */
 export function TelaErro({ ilustracao, terminal, codigo, titulo, texto, children }: TelaErroProps) {
   return (
-    <Secao className="border-t-0">
+    <Secao className="border-t-0 lg:py-40">
       <div className="mx-auto grid grid-cols-[minmax(0,1fr)] items-center gap-8 lg:grid-cols-[360px_minmax(0,680px)] lg:gap-16">
         <div data-slot="ilustracao-erro">{ilustracao}</div>
         <div className="flex flex-col items-start gap-6">

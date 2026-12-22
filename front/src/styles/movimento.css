@@ -209,7 +209,7 @@
   position: absolute;
   z-index: 0;
   background: var(--cor-destaque);
-  inset: 40px auto 40px 29px;
+  inset: 40px auto 40px calc(50% - 1px);
   width: 2px;
 }
 @media (width >= 75rem) {

@@ -22,11 +22,11 @@ interface CabecalhoSecaoProps {
 export function CabecalhoSecao({ referencia, titulo, destaque, nivel = 2, id, className }: CabecalhoSecaoProps) {
   const Titulo = nivel === 1 ? 'h1' : 'h2'
   return (
-    <header className={cn('flex flex-col gap-4 md:gap-6', className)}>
-      <div className="flex justify-end border-b border-borda pb-2">
+    <header className={cn('flex flex-col gap-4', className)}>
+      <div className="flex justify-end border-b border-texto-suave pb-2">
         <p className="t-mono-rotulo text-texto-suave">{referencia}</p>
       </div>
-      <Titulo id={id} className="flex flex-wrap items-baseline gap-x-4 gap-y-1 pt-2">
+      <Titulo id={id} className="flex flex-wrap items-baseline gap-x-4 gap-y-1 pt-2 max-md:[&>span]:leading-[1.05]">
         <TituloDigitado
           partes={[
             { texto: titulo, className: 't-display-l text-texto' },

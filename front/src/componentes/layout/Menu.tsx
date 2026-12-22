@@ -33,7 +33,7 @@ export function Menu() {
               <span aria-hidden className="t-mono-micro text-texto-suave">
                 {t('menu.rotuloComplementos')}
               </span>
-              <LinkComplemento para="/sobre" texto={t('menu.sobreMim')} />
+              <LinkComplemento para="/sobre" texto={t('menu.trajetoria')} />
               <LinkComplemento para="/blog" texto={t('menu.blog')} />
             </nav>
             <div className="flex items-center gap-3">
