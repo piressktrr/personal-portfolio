@@ -1,14 +1,10 @@
 /*
  * Fontes do Fósforo Âmbar, hospedadas no próprio site (a CSP bloqueia Google Fonts).
- * Só latin + latin-ext e só os pesos usados (DESIGN.md, seção 4).
+ * Só latin (cobre português e inglês) e só os pesos usados (DESIGN.md, seção 4).
  * Kanagawa e Cidade na Névoa estão guardadas: as fontes delas entram só se a direção mudar.
  */
 @import '@fontsource/anton/latin-400.css';
-@import '@fontsource/anton/latin-ext-400.css';
 @import '@fontsource/dm-serif-display/latin-400-italic.css';
-@import '@fontsource/dm-serif-display/latin-ext-400-italic.css';
 @import '@fontsource/share-tech-mono/latin-400.css';
 @import '@fontsource/inter/latin-400.css';
-@import '@fontsource/inter/latin-ext-400.css';
 @import '@fontsource/inter/latin-600.css';
-@import '@fontsource/inter/latin-ext-600.css';

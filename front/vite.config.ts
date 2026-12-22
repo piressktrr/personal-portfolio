@@ -4,11 +4,16 @@ import react from '@vitejs/plugin-react'
 import { defineConfig, type Plugin } from 'vite'
 
 /**
- * Pré-carrega as fontes do título (Anton e DM Serif itálica, só latin) no index.html,
+ * Pré-carrega as fontes de título, rótulo e texto (só latin) no index.html,
  * para o texto não pular quando elas chegam (CLS do Lighthouse).
  */
 function preCarregarFontes(): Plugin {
-  const fontes = [/^anton-latin-400-normal-.+\.woff2$/, /^dm-serif-display-latin-400-italic-.+\.woff2$/]
+  const fontes = [
+    /^anton-latin-400-normal-.+\.woff2$/,
+    /^dm-serif-display-latin-400-italic-.+\.woff2$/,
+    /^share-tech-mono-latin-400-normal-.+\.woff2$/,
+    /^inter-latin-400-normal-.+\.woff2$/,
+  ]
   return {
     name: 'pre-carregar-fontes',
     apply: 'build',
