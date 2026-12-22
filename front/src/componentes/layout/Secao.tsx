@@ -17,8 +17,10 @@ export function Secao({ id, rotuloId, children, className }: SecaoProps) {
   return (
     <section
       id={id}
+      // Com âncora, recebe o foco quando o menu leva até ela.
+      tabIndex={id ? -1 : undefined}
       aria-labelledby={rotuloId}
-      className={cn('border-t border-borda bg-fundo px-5 py-16 md:px-10 lg:px-16 lg:py-32', className)}
+      className={cn('border-t border-borda bg-fundo outline-none px-5 py-16 md:px-10 lg:px-16 lg:py-32', className)}
     >
       <div className="mx-auto flex max-w-(--layout-conteudo) flex-col gap-10">{children}</div>
     </section>

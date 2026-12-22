@@ -30,7 +30,7 @@ export function MenuCelular({ aberto, aoMudar, ativa }: MenuCelularProps) {
       <Dialog.Portal>
         <Dialog.Content
           aria-describedby={undefined}
-          className="fixed inset-0 z-[70] flex flex-col overflow-y-auto bg-fundo px-5 pb-6 md:px-10 lg:hidden"
+          className="menu-animado fixed inset-0 z-[70] flex flex-col overflow-y-auto bg-fundo px-5 pb-6 md:px-10 lg:hidden"
         >
           <Dialog.Title className="sr-only">{t('menu.rotuloPrincipal')}</Dialog.Title>
           <div className="flex h-[74px] shrink-0 items-center justify-between">
