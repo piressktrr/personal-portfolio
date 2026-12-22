@@ -1,0 +1,12 @@
+import '@/styles/movimento.css'
+
+export { Boot } from './Boot'
+export { CaminhoAnimado, type EstadoNo } from './CaminhoAnimado'
+export { Crt } from './Crt'
+export { fimDoBoot } from './estado-boot'
+export { Surgir } from './Surgir'
+export { TextoDecodificado } from './TextoDecodificado'
+export { TituloDigitado } from './TituloDigitado'
+export { DECODIFICAR_CARD, DECODIFICAR_LINK, useDecodificar } from './useDecodificar'
+export { useMovimentoReduzido } from './useMovimentoReduzido'
+export { useVisto } from './useVisto'
