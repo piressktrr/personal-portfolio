@@ -1,26 +1,20 @@
 import { useTranslation } from 'react-i18next'
-import { CabecalhoSecao } from '@/componentes/layout/CabecalhoSecao'
-import { Secao } from '@/componentes/layout/Secao'
+import { useTituloPagina } from '@/hooks/useTituloPagina'
+import { ComoComecei } from '@/secoes/sobre/ComoComecei'
+import { EstudandoAgora } from '@/secoes/sobre/EstudandoAgora'
+import { ForaDoTerminal } from '@/secoes/sobre/ForaDoTerminal'
+import { Trajetoria } from '@/secoes/sobre/Trajetoria'
 
-const BLOCOS = ['trajetoria', 'comoComecei', 'estudandoAgora', 'foraDoTerminal'] as const
-
-/** Página Sobre mim: trajetória completa (esqueleto; conteúdo na frente "telas das páginas"). */
+/** Página Sobre mim: a trajetória completa, mais pessoal que o resumo da página principal. */
 export function Sobre() {
   const { t } = useTranslation()
+  useTituloPagina(t('sobrePagina.titulo'))
   return (
     <>
-      {BLOCOS.map((bloco, i) => (
-        <Secao key={bloco} rotuloId={`titulo-${bloco}`} className={i === 0 ? 'border-t-0' : undefined}>
-          <CabecalhoSecao
-            id={`titulo-${bloco}`}
-            nivel={i === 0 ? 1 : 2}
-            referencia={t(`sobre.${bloco}.referencia`)}
-            titulo={t(`sobre.${bloco}.titulo`)}
-            destaque={t(`sobre.${bloco}.destaque`)}
-          />
-          <p className="t-corpo-m text-texto-suave">{t('provisorio.emConstrucao')}</p>
-        </Secao>
-      ))}
+      <Trajetoria />
+      <ComoComecei />
+      <EstudandoAgora />
+      <ForaDoTerminal />
     </>
   )
 }

@@ -113,4 +113,37 @@ export const en: Recursos = {
     ampliarRotulo: 'Enlarge: {{alt}}',
     fecharMidia: 'Close enlarged media',
   },
+  sobrePagina: {
+    titulo: 'About me',
+    foto: 'photo of Pedro',
+    legendaFoto: 'Photo · coming last',
+    trajetoria: {
+      p1: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus, posuere velit aliquet. Donec ullamcorper nulla non metus auctor fringilla. Vestibulum id ligula porta felis euismod semper. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus, posuere velit aliquet. Donec ullamcorper nulla non metus auctor fringilla. Vestibulum id ligula porta felis euismod semper.',
+      citacao: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod.',
+      p2: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus, posuere velit aliquet. Donec ullamcorper nulla non metus auctor fringilla. Vestibulum id ligula porta felis euismod semper.',
+      p3: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus, posuere velit aliquet. Donec ullamcorper nulla non metus auctor fringilla. Vestibulum id ligula porta felis euismod semper.',
+    },
+    comoComecei: {
+      primeiroCodigo: 'First code · 20XX',
+      primeiraLinguagem: 'First language · lorem',
+      porQueBackend: 'Why backend · lorem ipsum',
+      p1: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus, posuere velit aliquet. Donec ullamcorper nulla non metus auctor fringilla. Vestibulum id ligula porta felis euismod semper. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus, posuere velit aliquet. Donec ullamcorper nulla non metus auctor fringilla. Vestibulum id ligula porta felis euismod semper.',
+      citacao: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod.',
+      p2: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus, posuere velit aliquet. Donec ullamcorper nulla non metus auctor fringilla. Vestibulum id ligula porta felis euismod semper.',
+    },
+    temas: {
+      rotulo: 'Topic {{numero}} · {{assunto}}',
+      lerNoBlog: 'Read on the blog',
+      lerNoBlogRotulo: 'Read on the blog: {{categoria}}',
+      tema1: { titulo: 'Lorem ipsum', texto: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.' },
+      tema2: { titulo: 'Lorem ipsum', texto: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.' },
+      tema3: { titulo: 'Lorem ipsum', texto: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.' },
+    },
+    gostos: {
+      musica: { titulo: 'Music', texto: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.' },
+      jogos: { titulo: 'Games', texto: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.' },
+      livros: { titulo: 'Books', texto: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.' },
+    },
+    baixarCurriculo: 'Download résumé',
+  },
 }

@@ -114,6 +114,39 @@ export const pt = {
     ampliarRotulo: 'Ampliar: {{alt}}',
     fecharMidia: 'Fechar mídia ampliada',
   },
+  sobrePagina: {
+    titulo: 'Sobre mim',
+    foto: 'foto do Pedro',
+    legendaFoto: 'Foto · chega por último',
+    trajetoria: {
+      p1: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus, posuere velit aliquet. Donec ullamcorper nulla non metus auctor fringilla. Vestibulum id ligula porta felis euismod semper. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus, posuere velit aliquet. Donec ullamcorper nulla non metus auctor fringilla. Vestibulum id ligula porta felis euismod semper.',
+      citacao: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod.',
+      p2: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus, posuere velit aliquet. Donec ullamcorper nulla non metus auctor fringilla. Vestibulum id ligula porta felis euismod semper.',
+      p3: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus, posuere velit aliquet. Donec ullamcorper nulla non metus auctor fringilla. Vestibulum id ligula porta felis euismod semper.',
+    },
+    comoComecei: {
+      primeiroCodigo: 'Primeiro código · 20XX',
+      primeiraLinguagem: 'Primeira linguagem · lorem',
+      porQueBackend: 'Por que backend · lorem ipsum',
+      p1: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus, posuere velit aliquet. Donec ullamcorper nulla non metus auctor fringilla. Vestibulum id ligula porta felis euismod semper. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus, posuere velit aliquet. Donec ullamcorper nulla non metus auctor fringilla. Vestibulum id ligula porta felis euismod semper.',
+      citacao: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod.',
+      p2: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus, posuere velit aliquet. Donec ullamcorper nulla non metus auctor fringilla. Vestibulum id ligula porta felis euismod semper.',
+    },
+    temas: {
+      rotulo: 'Tema {{numero}} · {{assunto}}',
+      lerNoBlog: 'Ler no blog',
+      lerNoBlogRotulo: 'Ler no blog: {{categoria}}',
+      tema1: { titulo: 'Lorem ipsum', texto: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.' },
+      tema2: { titulo: 'Lorem ipsum', texto: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.' },
+      tema3: { titulo: 'Lorem ipsum', texto: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.' },
+    },
+    gostos: {
+      musica: { titulo: 'Música', texto: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.' },
+      jogos: { titulo: 'Jogos', texto: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.' },
+      livros: { titulo: 'Livros', texto: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.' },
+    },
+    baixarCurriculo: 'Baixar currículo',
+  },
 }
 
 /** Formato dos textos: o inglês precisa ter as mesmas chaves. */
