@@ -6,6 +6,7 @@ import { TelaErro } from '@/ascii/TelaErro'
 import { LinkTexto } from '@/componentes/ui/LinkTexto'
 import { estilosBotao } from '@/componentes/ui/estilos-botao'
 import { site } from '@/dados/site'
+import { useTituloPagina } from '@/hooks/useTituloPagina'
 
 const MAX_CAMINHO = 24
 
@@ -13,6 +14,7 @@ const MAX_CAMINHO = 24
 export function NaoEncontrada() {
   const { t } = useTranslation()
   const { pathname } = useLocation()
+  useTituloPagina(`${t('erros.naoEncontrada.codigo')} ${t('erros.naoEncontrada.titulo')}`)
   const caminho = pathname.length > MAX_CAMINHO ? `${pathname.slice(0, MAX_CAMINHO - 1)}…` : pathname
 
   return (

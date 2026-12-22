@@ -12,7 +12,6 @@ export function BotaoSom({ className }: { className?: string }) {
     <button
       type="button"
       onClick={alternarSom}
-      aria-pressed={somLigado}
       aria-label={somLigado ? t('menu.desligarSom') : t('menu.ligarSom')}
       className={cn(
         'inline-flex h-[34px] items-center gap-2 rounded-pilula border border-borda-controle px-3',

@@ -29,7 +29,7 @@ export function Assinatura({ className, comLink = false }: AssinaturaProps) {
   const classes = cn('inline-flex items-center gap-3 text-texto', className)
   if (!comLink) return <span className={classes}>{conteudo}</span>
   return (
-    <Link to="/" className={classes}>
+    <Link to="/" className={cn(classes, 'area-toque')}>
       {conteudo}
       <span className="sr-only">, {t('geral.inicio')}</span>
     </Link>

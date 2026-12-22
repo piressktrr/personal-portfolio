@@ -1,5 +1,5 @@
 import { Menu as IconeMenu } from 'lucide-react'
-import { lazy, Suspense, useState } from 'react'
+import { lazy, Suspense, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { BotaoIcone } from '@/componentes/ui/BotaoIcone'
 import { Assinatura } from '@/componentes/marca/Assinatura'
@@ -25,6 +25,7 @@ export function Menu() {
   const [aberto, setAberto] = useState(false)
   // Depois de aberto uma vez, continua montado para a animação de fechar.
   const [jaAbriu, setJaAbriu] = useState(false)
+  const botao = useRef<HTMLButtonElement>(null)
 
   function abrir() {
     setJaAbriu(true)
@@ -71,13 +72,19 @@ export function Menu() {
       {/* Celular e tablet */}
       <div className="flex h-[74px] items-center justify-between border-b border-borda px-5 md:px-10 lg:hidden">
         <Assinatura comLink />
-        <BotaoIcone aria-label={t('menu.abrir')} aria-expanded={aberto} onClick={abrir}>
+        <BotaoIcone
+          ref={botao}
+          aria-label={t('menu.abrir')}
+          aria-haspopup="dialog"
+          aria-expanded={aberto}
+          onClick={abrir}
+        >
           <IconeMenu aria-hidden />
         </BotaoIcone>
       </div>
       {jaAbriu && (
         <Suspense>
-          <MenuCelular aberto={aberto} aoMudar={setAberto} ativa={ativa} />
+          <MenuCelular aberto={aberto} aoMudar={setAberto} ativa={ativa} botao={botao} />
         </Suspense>
       )}
     </header>

@@ -3,6 +3,7 @@ import { Outlet, ScrollRestoration, useLocation } from 'react-router'
 import { Menu } from '@/componentes/layout/Menu'
 import { PularParaConteudo } from '@/componentes/layout/PularParaConteudo'
 import { Rodape } from '@/componentes/layout/Rodape'
+import { focarDestino } from '@/lib/foco'
 import { Boot, Crt, movimentoReduzido } from '@/movimento'
 import { SomDosCliques } from '@/som/SomDosCliques'
 
@@ -17,7 +18,7 @@ function useRolarParaAncora() {
     const alvo = document.getElementById(decodeURIComponent(hash.slice(1)))
     if (!alvo) return
     alvo.scrollIntoView({ behavior: movimentoReduzido() ? 'auto' : 'smooth', block: 'start' })
-    alvo.focus({ preventScroll: true })
+    focarDestino()
   }, [hash, key])
 }
 
@@ -28,11 +29,7 @@ function useFocarTitulo() {
   useEffect(() => {
     if (anterior.current === pathname) return
     anterior.current = pathname
-    if (hash) return
-    const titulo = document.querySelector<HTMLElement>('main h1')
-    if (!titulo) return
-    titulo.tabIndex = -1
-    titulo.focus({ preventScroll: true })
+    if (!hash) focarDestino()
   }, [pathname, hash])
 }
 

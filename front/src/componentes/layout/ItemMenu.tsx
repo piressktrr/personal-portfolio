@@ -26,7 +26,7 @@ export function ItemMenu({ numero, texto, para, ativo = false, aoClicar, tamanho
         )}
       >
         <span className="t-mono-micro w-5 shrink-0 text-texto-suave">{numero}</span>
-        <span className="font-display text-[2.5rem] leading-none uppercase">{texto}</span>
+        <span className="font-display text-[2.5rem] leading-[1.1] uppercase">{texto}</span>
       </Link>
     )
   }

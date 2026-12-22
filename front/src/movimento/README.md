@@ -1,6 +1,6 @@
 # Movimento e som
 
-Regras e tempos: `DESIGN.md`, seção 5. Aqui fica como ligar cada peça nas telas.
+Regras e tempos: `DESIGN.md`, seção 5. Tudo abaixo já está ligado; a tabela serve para usar as peças em telas novas.
 
 | Peça | Onde ligar | Como |
 |---|---|---|

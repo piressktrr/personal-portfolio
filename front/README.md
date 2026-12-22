@@ -12,7 +12,11 @@ npm run dev        # http://localhost:5173 (proxy de /api para :8080)
 npm run lint       # oxlint
 npm run typecheck  # tsc
 npm run build      # gera dist/, que o Nginx serve
+npm run preview    # abre o dist/ em http://localhost:4173
+npm run e2e        # testes no navegador (Playwright + axe), em desktop e celular
 ```
+
+Antes do primeiro `npm run e2e`, baixe o navegador dos testes: `npx playwright install chromium`.
 
 ## Onde fica cada coisa
 
@@ -26,6 +30,10 @@ npm run build      # gera dist/, que o Nginx serve
 | `src/componentes/marca/` | logo PP e assinatura |
 | `src/i18n/` | textos da interface em PT (fonte) e EN |
 | `src/preferencias/` | tema claro/escuro e som, salvos no navegador |
+| `src/movimento/`, `src/som/` | abertura, títulos digitados, CRT, caminho do deploy e som dos cliques |
+| `src/ascii/` | mascotes do topo, logo do rodapé, telas de erro e console |
+| `src/componentes/demos/` | simulações dos cards de projeto |
+| `testes/` | testes no navegador: acessibilidade, navegação e preferências |
 | `src/dados/` | dados fixos do site e dados de exemplo até a API existir |
 
 Tema: `data-tema` e `data-contexto` no `<html>`. Componentes só usam as cores `--cor-*` (no Tailwind: `bg-fundo`, `text-texto-suave`, `border-borda-controle`...).

@@ -3,7 +3,7 @@ import { cva, type VariantProps } from 'class-variance-authority'
 /** Botão (DESIGN.md, seção 7): um Primário por bloco. */
 export const estilosBotao = cva(
   [
-    't-botao inline-flex items-center justify-center gap-2.5 rounded-pequeno px-5 py-3 select-none',
+    't-botao inline-flex max-md:min-h-11 items-center justify-center gap-2.5 rounded-pequeno px-5 py-3 select-none',
     'transition-[background-color,box-shadow,color,border-color] duration-(--movimento-rapido) ease-saida',
     'disabled:pointer-events-none aria-disabled:pointer-events-none',
     '[&_svg]:size-4 [&_svg]:shrink-0',

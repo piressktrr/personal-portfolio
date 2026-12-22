@@ -6,6 +6,7 @@ import { IlustracaoErro50X } from '@/ascii/IlustracaoErro50X'
 import { TelaErro } from '@/ascii/TelaErro'
 import { Botao } from '@/componentes/ui/Botao'
 import { LinkTexto } from '@/componentes/ui/LinkTexto'
+import { useTituloPagina } from '@/hooks/useTituloPagina'
 
 const CODIGOS = [500, 502, 503, 504]
 const CODIGO_PADRAO = 503
@@ -22,6 +23,7 @@ function useCodigo(): number {
 export function ErroServidor() {
   const { t, i18n } = useTranslation()
   const codigo = useCodigo()
+  useTituloPagina(`${codigo} ${t('erros.servidor.titulo')}`)
   const [momento] = useState(() => new Date())
   const data = new Intl.DateTimeFormat(i18n.resolvedLanguage === 'en' ? 'en' : 'pt-BR', {
     dateStyle: 'short',
