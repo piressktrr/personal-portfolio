@@ -1,4 +1,5 @@
 import { cn } from '@/lib/cn'
+import { TituloDigitado } from '@/movimento'
 
 interface CabecalhoSecaoProps {
   /** Rótulo mono à direita (ex.: "Projetos · seleção 2026"). */
@@ -26,8 +27,12 @@ export function CabecalhoSecao({ referencia, titulo, destaque, nivel = 2, id, cl
         <p className="t-mono-rotulo text-texto-suave">{referencia}</p>
       </div>
       <Titulo id={id} className="flex flex-wrap items-baseline gap-x-4 gap-y-1 pt-2">
-        <span className="t-display-l text-texto">{titulo}</span>{' '}
-        <span className="t-serif-destaque text-destaque">{destaque}</span>
+        <TituloDigitado
+          partes={[
+            { texto: titulo, className: 't-display-l text-texto' },
+            { texto: destaque, className: 't-serif-destaque text-destaque brilho' },
+          ]}
+        />
       </Titulo>
     </header>
   )

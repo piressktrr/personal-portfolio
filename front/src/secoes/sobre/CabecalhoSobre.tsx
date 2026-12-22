@@ -1,3 +1,5 @@
+import { TituloDigitado } from '@/movimento'
+
 interface CabecalhoSobreProps {
   id: string
   titulo: string
@@ -11,8 +13,12 @@ export function CabecalhoSobre({ id, titulo, destaque, nivel = 2 }: CabecalhoSob
   const Titulo = nivel === 1 ? 'h1' : 'h2'
   return (
     <Titulo id={id} className="flex flex-wrap items-baseline gap-x-4 gap-y-1 pt-2">
-      <span className="t-display-l text-texto">{titulo}</span>{' '}
-      <span className="t-serif-destaque text-destaque">{destaque}</span>
+      <TituloDigitado
+        partes={[
+          { texto: titulo, className: 't-display-l text-texto' },
+          { texto: destaque, className: 't-serif-destaque text-destaque brilho' },
+        ]}
+      />
     </Titulo>
   )
 }
