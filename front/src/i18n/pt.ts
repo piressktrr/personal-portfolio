@@ -66,11 +66,10 @@ export const pt = {
     voltar: 'Voltar para o blog',
   },
   erros: {
-    naoEncontrada: { codigo: '404', titulo: 'Sinal perdido', texto: 'Essa página não existe ou mudou de endereço.' },
+    naoEncontrada: { codigo: '404', titulo: 'sinal perdido', texto: 'Esse endereço não existe ou mudou de lugar. O resto do site continua no ar.' },
     servidor: {
-      codigo: '50X',
-      titulo: 'Servidor fora do ar',
-      texto: 'O servidor não respondeu. Pode ser um deploy em andamento ou a VM reiniciando.',
+      titulo: 'servidor fora do ar',
+      texto: 'O servidor do portfólio não respondeu (erros 500, 502, 503 ou 504). Pode ser um deploy em andamento ou a VM reiniciando. Tente de novo em alguns segundos.',
       tentarDeNovo: 'Tentar de novo',
     },
     voltarInicio: 'Voltar para o início',
@@ -91,6 +90,24 @@ export const pt = {
       secoes: 'conferindo 9 seções',
       pronto: 'pronto. boas-vindas.',
       pular: 'Pular',
+    },
+  },
+  ascii: {
+    figura: 'Ilustração: mascotes de tecnologias que eu uso, desenhados com caracteres.',
+    console: 'Oi! Que bom que você veio olhar por dentro.',
+    naoEncontrada: {
+      ilustracao: 'Ilustração: um computador sem sinal, com o cabo fora da tomada e um gato ao lado.',
+      semSinal: 'SEM SINAL · 404',
+      legenda: 'SEU LADO · O ENDEREÇO NÃO EXISTE',
+      terminal: '# o gato puxou o cabo da tomada',
+      irParaBlog: 'Ir para o blog',
+    },
+    servidor: {
+      ilustracao: 'Ilustração: um servidor soltando fumaça, com um cachorro de plantão ao lado.',
+      legenda: 'MEU LADO · O SERVIDOR CAIU',
+      terminalPanico: 'servidor caiu',
+      terminalCachorro: 'cachorro de plantão: já está olhando',
+      codigoDoErro: 'Código do erro: {{codigo}} · {{data}}',
     },
   },
 }

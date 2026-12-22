@@ -65,11 +65,10 @@ export const en: Recursos = {
     voltar: 'Back to the blog',
   },
   erros: {
-    naoEncontrada: { codigo: '404', titulo: 'Signal lost', texto: "This page doesn't exist or has moved." },
+    naoEncontrada: { codigo: '404', titulo: 'signal lost', texto: "This address doesn't exist or has moved. The rest of the site is still up." },
     servidor: {
-      codigo: '50X',
-      titulo: 'Server down',
-      texto: "The server didn't respond. A deploy may be running or the VM may be restarting.",
+      titulo: 'server down',
+      texto: "The portfolio server didn't respond (error 500, 502, 503 or 504). A deploy may be running or the VM may be restarting. Try again in a few seconds.",
       tentarDeNovo: 'Try again',
     },
     voltarInicio: 'Back to the start',
@@ -90,6 +89,24 @@ export const en: Recursos = {
       secoes: 'checking 9 sections',
       pronto: 'ready. welcome.',
       pular: 'Skip',
+    },
+  },
+  ascii: {
+    figura: 'Illustration: mascots of technologies I use, drawn with characters.',
+    console: 'Hi! Glad you looked under the hood.',
+    naoEncontrada: {
+      ilustracao: 'Illustration: a computer with no signal, its cable unplugged and a cat next to it.',
+      semSinal: 'NO SIGNAL · 404',
+      legenda: "YOUR SIDE · ADDRESS DOESN'T EXIST",
+      terminal: '# the cat pulled the plug',
+      irParaBlog: 'Go to the blog',
+    },
+    servidor: {
+      ilustracao: 'Illustration: a smoking server with a dog on call next to it.',
+      legenda: 'MY SIDE · THE SERVER IS DOWN',
+      terminalPanico: 'server down',
+      terminalCachorro: 'dog on call: already on it',
+      codigoDoErro: 'Error code: {{codigo}} · {{data}}',
     },
   },
 }
