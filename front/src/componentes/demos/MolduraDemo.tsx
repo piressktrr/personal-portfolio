@@ -80,7 +80,7 @@ export function MolduraDemo({
         <div className="flex items-center gap-4 max-md:w-full max-md:justify-between">
           <Interruptor tecnica={tecnica} ligado={ligado} aoMudar={mudar} />
           {!reduzido && (
-            <BotaoIcone aria-label={t(`demos.${acao}`, { nome })} onClick={acionarBotao}>
+            <BotaoIcone aria-label={t(`geral.${acao}`, { nome })} onClick={acionarBotao}>
               <Icone aria-hidden />
             </BotaoIcone>
           )}

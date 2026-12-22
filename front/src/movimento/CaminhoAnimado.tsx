@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState, type ComponentType, type ReactNode } from 'react'
+import { useTranslation } from 'react-i18next'
+import { BotaoPausa } from '@/componentes/ui/BotaoPausa'
 import { useMovimentoReduzido } from './useMovimentoReduzido'
 
 /** Mesmos nomes do componente "Nó do pipeline" no Figma. */
@@ -11,13 +13,19 @@ export interface CaminhoAnimadoProps {
   children: (estados: EstadoNo[]) => ReactNode
 }
 
+export interface CaminhoComMotionProps extends CaminhoAnimadoProps {
+  pausado: boolean
+}
+
 /**
- * Caminho do deploy sincronizado com a rolagem. A Motion é baixada em um arquivo separado, só
+ * Caminho do deploy rodando sem parar enquanto está na tela, com botão de pausa. A Motion é baixada em um arquivo separado, só
  * quando o diagrama está a uma tela de distância; até ela chegar (ou se falhar, ou com movimento reduzido), tudo aparece concluído.
  */
 export function CaminhoAnimado(props: CaminhoAnimadoProps) {
+  const { t } = useTranslation()
   const reduzido = useMovimentoReduzido()
-  const [Animado, setAnimado] = useState<ComponentType<CaminhoAnimadoProps> | null>(null)
+  const [pausado, setPausado] = useState(false)
+  const [Animado, setAnimado] = useState<ComponentType<CaminhoComMotionProps> | null>(null)
 
   const caixa = useRef<HTMLDivElement>(null)
 
@@ -39,10 +47,15 @@ export function CaminhoAnimado(props: CaminhoAnimadoProps) {
     }
   }, [reduzido])
 
-  if (Animado && !reduzido) return <Animado {...props} />
+  if (reduzido) return <CaminhoParado {...props} />
   return (
-    <div ref={caixa} className="caminho caminho-parado">
-      {props.children(Array.from({ length: props.quantidade }, () => 'concluido'))}
+    <div ref={caixa} className="flex flex-col gap-3">
+      {Animado ? <Animado {...props} pausado={pausado} /> : <CaminhoParado {...props} />}
+      <BotaoPausa nome={t('inicio.infraestrutura.animacao')} pausado={pausado} aoMudar={setPausado} className="self-end" />
     </div>
   )
+}
+
+function CaminhoParado({ quantidade, children }: CaminhoAnimadoProps) {
+  return <div className="caminho caminho-parado">{children(Array.from({ length: quantidade }, () => 'concluido'))}</div>
 }

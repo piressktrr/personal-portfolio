@@ -1,38 +1,35 @@
-import { useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import { BotaoPausa } from '@/componentes/ui/BotaoPausa'
 import { cn } from '@/lib/cn'
+import { useMovimentoReduzido, useNaTela } from '@/movimento'
 import { LOGO_ASCII } from './artes/logo'
 import './ascii.css'
 
-/** Logo PP em ASCII do rodapé. Monta uma vez, quando aparece na tela. Decorativo. */
+/**
+ * Logo PP em ASCII do rodapé: escreve, acende linha por linha, apaga e recomeça, sem parar.
+ * Pausada, fora da tela ou com movimento reduzido, fica inteira e parada. A arte é decorativa.
+ */
 export function LogoAscii({ className }: { className?: string }) {
-  const ref = useRef<HTMLPreElement>(null)
-  const [visto, setVisto] = useState(false)
-
-  useEffect(() => {
-    if (!ref.current) return
-    const naTela = new IntersectionObserver(
-      ([entrada]) => {
-        if (!entrada.isIntersecting) return
-        naTela.disconnect()
-        setVisto(true)
-      },
-      { threshold: 0.4 },
-    )
-    naTela.observe(ref.current)
-    return () => naTela.disconnect()
-  }, [])
+  const { t } = useTranslation()
+  const { ref, naTela } = useNaTela<HTMLPreElement>()
+  const reduzido = useMovimentoReduzido()
+  const [pausado, setPausado] = useState(false)
 
   return (
-    <pre ref={ref} aria-hidden="true" data-visto={visto} className={cn('logo-ascii', className)}>
-      {LOGO_ASCII.map((trechos, linha) => (
-        <span key={linha} style={{ animationDelay: `${linha * 50}ms` }}>
-          {trechos.map(([marca, texto], i) => (
-            <span key={i} className={marca === 1 ? 'text-marca-1' : 'text-marca-2'}>
-              {texto}
-            </span>
-          ))}
-        </span>
-      ))}
-    </pre>
+    <div className={cn('flex items-end gap-4', className)}>
+      <pre ref={ref} aria-hidden="true" data-rodando={naTela && !pausado} className="logo-ascii">
+        {LOGO_ASCII.map((trechos, linha) => (
+          <span key={linha} style={{ animationDelay: `${linha * 80}ms` }}>
+            {trechos.map(([marca, texto], i) => (
+              <span key={i} className={marca === 1 ? 'text-marca-1' : 'text-marca-2'}>
+                {texto}
+              </span>
+            ))}
+          </span>
+        ))}
+      </pre>
+      {!reduzido && <BotaoPausa nome={t('rodape.animacaoLogo')} pausado={pausado} aoMudar={setPausado} />}
+    </div>
   )
 }

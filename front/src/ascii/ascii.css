@@ -1,6 +1,6 @@
 /*
  * Artes em ASCII (DESIGN.md, seções 6 e 7). A arte foi calibrada para a Share Tech Mono.
- * Tudo que se mexe sozinho para em 4,8 s; com movimento reduzido vale o quadro parado.
+ * A logo do rodapé roda sem parar e tem botão de pausa; o resto para em 4,8 s. Com movimento reduzido vale o quadro parado.
  */
 /* Este arquivo carrega antes do global.css: repete a ordem do Tailwind para a base não vencer. */
 @layer theme, base, components, utilities;
@@ -97,11 +97,8 @@
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .logo-ascii[data-visto='false'] {
-      visibility: hidden;
-    }
-    .logo-ascii[data-visto='true'] > span {
-      animation: ascii-digitar 150ms steps(12) backwards;
+    .logo-ascii[data-rodando='true'] > span {
+      animation: logo-ciclo 7s linear infinite backwards;
     }
     .terminal-erro > span {
       animation: ascii-surgir 80ms linear backwards;
@@ -140,12 +137,32 @@
   }
 }
 
-@keyframes ascii-digitar {
-  from {
+/* Cada linha começa 80 ms depois da de cima: escreve, duas ondas de brilho descem, apaga. */
+@keyframes logo-ciclo {
+  0% {
     clip-path: inset(0 100% 0 0);
+    animation-timing-function: steps(12);
   }
-  to {
+  4%,
+  84% {
     clip-path: inset(0);
+  }
+  26%,
+  38%,
+  54%,
+  66% {
+    opacity: 1;
+  }
+  32%,
+  60% {
+    opacity: 0.3;
+  }
+  84% {
+    animation-timing-function: steps(12);
+  }
+  88%,
+  100% {
+    clip-path: inset(0 0 0 100%);
   }
 }
 @keyframes ascii-surgir {

@@ -11,6 +11,9 @@ export const en: Recursos = {
     sincronizacao: 'Synced with GitHub every Monday · last: {{data}}',
     inicio: 'home',
     abreEmNovaAba: '(opens in a new tab)',
+    pausar: 'Pause: {{nome}}',
+    continuar: 'Resume: {{nome}}',
+    repetir: 'Run again: {{nome}}',
   },
   menu: {
     rotuloPrincipal: 'Portfolio sections',
@@ -79,6 +82,7 @@ export const en: Recursos = {
     email: 'email',
     linkedin: 'linkedin',
     rotuloLinks: 'Contacts',
+    animacaoLogo: 'Logo animation',
   },
   provisorio: {
     emConstrucao: 'The content of this section comes in the next step.',
@@ -111,9 +115,6 @@ export const en: Recursos = {
     },
   },
   demos: {
-    pausar: 'Pause: {{nome}}',
-    continuar: 'Resume: {{nome}}',
-    repetir: 'Run again: {{nome}}',
     bilheteria: {
       nome: 'Box office simulation',
       descricao: 'Simulation · {{total}} buyers, 1 seat',
@@ -172,6 +173,9 @@ export const en: Recursos = {
     sobre: {
       paragrafos: [
         'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus, posuere velit aliquet. Donec ullamcorper nulla non metus auctor fringilla. Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
+        'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus, posuere velit aliquet. Donec ullamcorper nulla non metus auctor fringilla. Vestibulum id ligula porta felis euismod semper. Integer posuere erat a ante venenatis dapibus.',
+        'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus, posuere velit aliquet. Donec ullamcorper nulla non metus auctor fringilla. Vestibulum id ligula porta felis euismod semper.',
+      ],
       foraDoTerminal: 'Music, games and books away from the terminal.',
       lerTrajetoria: 'Read the full story',
     },
@@ -289,6 +293,7 @@ export const en: Recursos = {
     },
     infraestrutura: {
       rotuloCaminho: 'Deploy path, from git push to you',
+      animacao: 'Deploy path animation',
       estados: { inativo: 'waiting', ativo: 'running…', concluido: '✓ ok' },
       nos: {
         push: 'git push',

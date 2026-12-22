@@ -12,6 +12,9 @@ export const pt = {
     sincronizacao: 'Sincronizado com o GitHub toda segunda · último: {{data}}',
     inicio: 'início',
     abreEmNovaAba: '(abre em nova aba)',
+    pausar: 'Pausar: {{nome}}',
+    continuar: 'Continuar: {{nome}}',
+    repetir: 'Rodar de novo: {{nome}}',
   },
   menu: {
     rotuloPrincipal: 'Seções do portfólio',
@@ -80,6 +83,7 @@ export const pt = {
     email: 'e-mail',
     linkedin: 'linkedin',
     rotuloLinks: 'Contatos',
+    animacaoLogo: 'Animação da logo',
   },
   provisorio: {
     emConstrucao: 'Conteúdo desta seção entra na próxima etapa.',
@@ -112,9 +116,6 @@ export const pt = {
     },
   },
   demos: {
-    pausar: 'Pausar: {{nome}}',
-    continuar: 'Continuar: {{nome}}',
-    repetir: 'Rodar de novo: {{nome}}',
     bilheteria: {
       nome: 'Simulação da bilheteria',
       descricao: 'Simulação · {{total}} compradores, 1 assento',
@@ -173,6 +174,9 @@ export const pt = {
     sobre: {
       paragrafos: [
         'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus, posuere velit aliquet. Donec ullamcorper nulla non metus auctor fringilla. Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
+        'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus, posuere velit aliquet. Donec ullamcorper nulla non metus auctor fringilla. Vestibulum id ligula porta felis euismod semper. Integer posuere erat a ante venenatis dapibus.',
+        'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus, posuere velit aliquet. Donec ullamcorper nulla non metus auctor fringilla. Vestibulum id ligula porta felis euismod semper.',
+      ],
       foraDoTerminal: 'Música, jogos e livros fora do terminal.',
       lerTrajetoria: 'Ler a trajetória completa',
     },
@@ -290,6 +294,7 @@ export const pt = {
     },
     infraestrutura: {
       rotuloCaminho: 'Caminho do deploy, do git push até você',
+      animacao: 'Animação do caminho do deploy',
       estados: { inativo: 'aguardando', ativo: 'rodando…', concluido: '✓ ok' },
       nos: {
         push: 'git push',
