@@ -84,6 +84,174 @@ export const pt = {
   provisorio: {
     emConstrucao: 'Conteúdo desta seção entra na próxima etapa.',
   },
+  inicio: {
+    topo: {
+      foto: 'Foto do Pedro',
+      papel: 'Backend · Infra · Brasil',
+      frase: [
+        { texto: 'Desenho', destaque: 'arquiteturas,' },
+        { texto: 'estruturo', destaque: 'sistemas' },
+        { texto: 'e cuido da', destaque: 'entrega.' },
+      ],
+      subfrase:
+        'Meu foco é participar de toda a estruturação por trás do software, focando em desenhar aplicações que sejam escaláveis, flexíveis e de ponta no dia a dia.',
+      verProjetos: 'Ver projetos',
+      baixarCurriculo: 'Baixar currículo',
+    },
+    sobre: {
+      texto:
+        'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus, posuere velit aliquet. Donec ullamcorper nulla non metus auctor fringilla. Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
+      foraDoTerminal: 'Música, jogos e livros fora do terminal.',
+      lerTrajetoria: 'Ler a trajetória completa',
+    },
+    stack: {
+      janela: 'pedro@pires: ~/stack — bash',
+      resumo: '{{pastas}} pastas · {{ferramentas}} ferramentas',
+      rotuloTerminal: 'Terminal com a stack: {{ferramentas}} ferramentas em {{pastas}} pastas',
+    },
+    projetos: {
+      projeto: 'Proj. {{numero}} · {{ano}}',
+      progresso: 'Progresso',
+      verCodigo: 'Ver código',
+      verCodigoDe: 'Ver código de {{titulo}}',
+      status: {
+        concluido: 'Concluído',
+        'em-andamento': 'Em andamento',
+        pausado: 'Pausado',
+        planejado: 'Planejado',
+      },
+      itens: {
+        bilheteria: {
+          titulo: 'Bilheteria sem overbooking',
+          descricao:
+            'API de reserva de ingressos que segura a corrida de 200 pessoas pelo mesmo assento com lock no Postgres. Sem lock, dois recebem 201.',
+        },
+        'servidor-fila': {
+          titulo: 'Servidor HTTP com fila',
+          descricao:
+            'Servidor HTTP em C com pool de workers e fila limitada. Com um worker só, a fila enche e o resto das requisições volta 503.',
+        },
+        portfolio: {
+          titulo: 'Este portfólio',
+          descricao:
+            'Go + Postgres numa VM Azure configurada à mão, com Nginx, Docker Compose e deploy pelo GitHub Actions. Sem demo: o próprio site é a demo.',
+        },
+      },
+    },
+    sincronizacao: 'Sincronizado com o GitHub toda segunda · último: {{data}}',
+    formacao: {
+      itens: {
+        graduacao: {
+          tipo: 'Graduação',
+          titulo: 'Ciência da Computação',
+          instituicao: 'Universidade (nome)',
+          texto: 'Cursos e certificados entram como itens menores abaixo, com o mesmo layout.',
+        },
+        curso: {
+          tipo: 'Curso',
+          titulo: 'Curso · Lorem ipsum dolor',
+          instituicao: 'Instituição (nome)',
+          texto: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
+        },
+        certificacao: {
+          tipo: 'Certificação',
+          titulo: 'Certificação · Lorem ipsum',
+          instituicao: 'Instituição (nome)',
+          texto: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
+        },
+      },
+    },
+    experiencia: {
+      itens: {
+        extensao1: {
+          tipo: 'Projeto de extensão',
+          titulo: 'Projeto de extensão · Lorem ipsum',
+          instituicao: 'Extensão universitária',
+          texto: 'Backend em Go, deploy com Docker; 300 alunos usando por semestre.',
+        },
+        extensao2: {
+          tipo: 'Projeto de extensão',
+          titulo: 'Projeto de extensão · Dolor sit amet',
+          instituicao: 'Extensão universitária',
+          texto: 'Backend em Go, deploy com Docker; 300 alunos usando por semestre.',
+        },
+      },
+    },
+    principios: {
+      um: {
+        titulo: 'Lorem ipsum dolor',
+        texto: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec ullamcorper nulla non metus auctor fringilla.',
+      },
+      dois: {
+        titulo: 'Lorem ipsum dolor',
+        texto: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec ullamcorper nulla non metus auctor fringilla.',
+      },
+      tres: {
+        titulo: 'Lorem ipsum dolor',
+        texto: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec ullamcorper nulla non metus auctor fringilla.',
+      },
+    },
+    github: {
+      conta: 'GitHub · @{{usuario}}',
+      contribuicoes: '{{total}} contribuições no último ano',
+      ultimoPush: 'Último push',
+      haDias: 'há {{dias}} dias',
+      diasAtivos: 'Dias ativos',
+      diasAtivosValor: '{{dias}} de 365',
+      diasAtivosNota: '{{porcentagem}}% do último ano',
+      repositorios: 'Repositórios públicos',
+      fixados: '{{total}} fixados no perfil',
+      maiorSequencia: 'Maior sequência',
+      dias: '{{dias}} dias',
+      intervalo: '{{inicio}} a {{fim}}',
+      sequenciaAtual: 'Sequência atual',
+      desde: 'desde {{data}}',
+      melhorDia: 'Melhor dia da semana',
+      porcentagemCommits: '{{porcentagem}}% dos commits',
+      recorde: 'Recorde em um dia',
+      commits: '{{total}} commits',
+      linguagem: 'Linguagem mais usada',
+      porcentagemCodigo: '{{porcentagem}}% do código',
+      menos: 'menos',
+      mais: 'mais',
+      rotuloGrade: 'Contribuições por dia nas últimas 53 semanas: {{total}} no total. Cor mais forte, mais commits.',
+    },
+    infraestrutura: {
+      rotuloCaminho: 'Caminho do deploy, do git push até você',
+      estados: { inativo: 'aguardando', ativo: 'rodando…', concluido: '✓ ok' },
+      nos: {
+        push: 'git push',
+        actions: 'GitHub Actions',
+        ghcr: 'GHCR',
+        vm: 'VM Azure',
+        nginx: 'Nginx',
+        app: 'Go + Postgres',
+        voce: 'Você',
+      },
+      rotuloSeguranca: 'Segurança da VM',
+      seguranca: {
+        firewall: 'Firewall · NSG + UFW',
+        ssh: 'SSH só com chave',
+        fail2ban: 'fail2ban',
+        https: 'HTTPS · HSTS · CSP',
+      },
+      lighthouse: {
+        titulo: 'Notas do Lighthouse',
+        nota: 'Lighthouse no CI · a cada deploy',
+        desempenho: 'Desempenho',
+        acessibilidade: 'Acessibilidade',
+        boasPraticas: 'Boas práticas',
+        seo: 'SEO',
+      },
+    },
+    contato: {
+      disponibilidade: 'Aberto a estágio e vaga júnior',
+      email: 'E-mail',
+      linkedin: 'LinkedIn',
+      github: 'GitHub',
+      curriculo: 'Baixar currículo (PDF)',
+    },
+  },
 }
 
 /** Formato dos textos: o inglês precisa ter as mesmas chaves. */
