@@ -1,8 +1,9 @@
 import { BrickWall, KeyRound, Lock, ShieldBan } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import { LIGHTHOUSE } from '@/dados/exemplos-inicio'
-import { ESTADOS_PARADOS, renderizarNos } from './nos-deploy'
+import { LIGHTHOUSE, NOS_DEPLOY } from '@/dados/exemplos-inicio'
+import { CaminhoAnimado } from '@/movimento'
+import { renderizarNos } from './nos-deploy'
 
 const SELOS: { chave: 'firewall' | 'ssh' | 'fail2ban' | 'https'; icone: ReactNode }[] = [
   { chave: 'firewall', icone: <BrickWall /> },
@@ -16,7 +17,9 @@ export function Infraestrutura() {
   const { t } = useTranslation()
   return (
     <div className="flex flex-col gap-8">
-      {renderizarNos(ESTADOS_PARADOS, t('inicio.infraestrutura.rotuloCaminho'))}
+      <CaminhoAnimado quantidade={NOS_DEPLOY.length}>
+        {(estados) => renderizarNos(estados, t('inicio.infraestrutura.rotuloCaminho'))}
+      </CaminhoAnimado>
 
       <ul aria-label={t('inicio.infraestrutura.rotuloSeguranca')} className="flex flex-wrap gap-3">
         {SELOS.map((selo) => (

@@ -31,5 +31,5 @@ export function CaminhoAnimado(props: CaminhoAnimadoProps) {
   }, [reduzido])
 
   if (Animado && !reduzido) return <Animado {...props} />
-  return <div className="caminho">{props.children(Array.from({ length: props.quantidade }, () => 'concluido'))}</div>
+  return <div className="caminho caminho-parado">{props.children(Array.from({ length: props.quantidade }, () => 'concluido'))}</div>
 }

@@ -1,11 +1,11 @@
 import { NOS_DEPLOY, type EstadoNo } from '@/dados/exemplos-inicio'
 import { NoDeploy } from './NoDeploy'
 
-/** Estado da versão parada: tudo concluído (a versão animada passa os estados por aqui). */
-export const ESTADOS_PARADOS: EstadoNo[] = NOS_DEPLOY.map(() => 'concluido')
+/** Estado da versão parada: tudo concluído. */
+const ESTADOS_PARADOS: EstadoNo[] = NOS_DEPLOY.map(() => 'concluido')
 
 /**
- * Lista dos 7 nós. A frente "movimento" embrulha com CaminhoAnimado: {(estados) => renderizarNos(estados)}.
+ * Lista dos 7 nós, desenhada dentro do CaminhoAnimado, que passa o estado de cada um.
  * Linha a partir de 1200px, coluna abaixo.
  */
 export function renderizarNos(estados: EstadoNo[] = ESTADOS_PARADOS, rotulo?: string) {

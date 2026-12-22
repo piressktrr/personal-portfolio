@@ -89,6 +89,9 @@
 .cursor-terminal {
   animation: piscar 1060ms steps(1) 4;
 }
+.surgir[data-visto='false'] .cursor-terminal {
+  animation: none;
+}
 @keyframes piscar {
   0% {
     opacity: 1;
@@ -198,6 +201,23 @@
   width: 10px;
   height: 10px;
   background: var(--cor-destaque);
+}
+
+/* Sem animação (movimento reduzido ou antes da Motion chegar): a linha já aparece cheia. */
+.caminho-parado::before {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  background: var(--cor-destaque);
+  inset: 40px auto 40px 29px;
+  width: 2px;
+}
+@media (width >= 75rem) {
+  .caminho-parado::before {
+    inset: calc(50% - 1px) 7% auto;
+    width: auto;
+    height: 2px;
+  }
 }
 
 /* Menu do celular: abre e fecha em 240 ms. O Radix espera a animação antes de desmontar. */

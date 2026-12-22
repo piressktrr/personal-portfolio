@@ -11,8 +11,8 @@ interface NoDeployProps {
 }
 
 /**
- * Nó do caminho do deploy. Combinado com a frente "movimento": data-no-deploy,
- * relative e fundo opaco, sem traço de ligação (o trilho animado fica atrás dos nós).
+ * Nó do caminho do deploy: relative e fundo opaco, porque o trilho do CaminhoAnimado
+ * passa atrás dele. O estado é só visual: para o leitor de tela vale a ordem da lista.
  */
 export function NoDeploy({ chave, logo, estado = 'concluido' }: NoDeployProps) {
   const { t } = useTranslation()
@@ -22,7 +22,7 @@ export function NoDeploy({ chave, logo, estado = 'concluido' }: NoDeployProps) {
       data-estado={estado}
       className={cn(
         'relative flex flex-col items-center gap-2 border bg-superficie px-3 py-4 text-center',
-        estado === 'ativo' ? 'border-destaque shadow-[0_0_24px_-6px_var(--cor-destaque)]' : 'border-borda',
+        estado === 'ativo' ? 'brilho-no border-destaque' : 'border-borda',
       )}
     >
       {logo === 'voce' ? (
@@ -31,7 +31,7 @@ export function NoDeploy({ chave, logo, estado = 'concluido' }: NoDeployProps) {
         <Logo id={logo} className="size-6 text-texto" />
       )}
       <span className="t-mono-rotulo text-texto">{t(`inicio.infraestrutura.nos.${chave}`)}</span>
-      <span className={cn('t-mono-micro', estado === 'ativo' ? 'text-destaque' : 'text-texto-suave')}>
+      <span aria-hidden className={cn('t-mono-micro', estado === 'ativo' ? 'text-destaque' : 'text-texto-suave')}>
         {t(`inicio.infraestrutura.estados.${estado}`)}
       </span>
     </div>
