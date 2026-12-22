@@ -285,6 +285,7 @@ export const pt = {
       porcentagemCodigo: '{{porcentagem}}% do código',
       menos: 'menos',
       mais: 'mais',
+      areaGrade: 'Mapa de contribuições',
       rotuloGrade: 'Contribuições por dia nas últimas 53 semanas: {{total}} no total. Cor mais forte, mais commits.',
     },
     infraestrutura: {

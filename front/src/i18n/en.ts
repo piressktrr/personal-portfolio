@@ -284,6 +284,7 @@ export const en: Recursos = {
       porcentagemCodigo: '{{porcentagem}}% of the code',
       menos: 'less',
       mais: 'more',
+      areaGrade: 'Contribution map',
       rotuloGrade: 'Contributions per day over the last 53 weeks: {{total}} in total. Stronger color, more commits.',
     },
     infraestrutura: {

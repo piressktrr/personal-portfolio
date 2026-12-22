@@ -1,6 +1,7 @@
 import { Check, Copy } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { Rolavel } from '@/componentes/ui/Rolavel'
 
 interface BlocoCodigoProps {
   arquivo: string
@@ -49,19 +50,14 @@ export function BlocoCodigo({ arquivo, codigo }: BlocoCodigoProps) {
           {estado === 'copiar' ? '' : t(`blogPagina.${estado}`)}
         </span>
       </div>
-      <div
-        role="region"
-        tabIndex={0}
-        aria-label={t('blogPagina.codigoRotulo', { arquivo })}
-        className="t-mono-codigo flex gap-4 overflow-x-auto p-4"
-      >
+      <Rolavel rotulo={t('blogPagina.codigoRotulo', { arquivo })} className="t-mono-codigo flex gap-4 p-4">
         <pre aria-hidden className="text-right font-[inherit] text-texto-suave select-none">
           {linhas.map((_, i) => i + 1).join('\n')}
         </pre>
         <pre className="font-[inherit] text-texto">
           <code className="font-[inherit]">{codigo}</code>
         </pre>
-      </div>
+      </Rolavel>
     </div>
   )
 }

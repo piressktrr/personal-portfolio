@@ -180,6 +180,12 @@
   }
 }
 
+/* Barra de rolagem fina e sempre à vista, na cor dos controles. */
+@utility rolagem-fina {
+  scrollbar-width: thin;
+  scrollbar-color: var(--cor-borda-controle) transparent;
+}
+
 @layer base {
   html {
     background: var(--cor-fundo);
@@ -201,6 +207,10 @@
   :focus-visible {
     outline: 3px solid var(--cor-destaque);
     outline-offset: 2px;
+  }
+  /* Título que recebe o foco só para ser anunciado na troca de página. */
+  h1[tabindex='-1'] {
+    outline: none;
   }
   ::selection {
     background: var(--cor-destaque);

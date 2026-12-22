@@ -1,7 +1,10 @@
+import type { CSSProperties } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Logo } from '@/componentes/logos/Logo'
+import { Rolavel } from '@/componentes/ui/Rolavel'
 import { GITHUB, HEATMAP } from '@/dados/exemplos-inicio'
 import { cn } from '@/lib/cn'
+import { useVisto } from '@/movimento'
 import { NotaSincronizacao } from './NotaSincronizacao'
 import { dataCurta, localeDe } from './utils'
 
@@ -10,6 +13,7 @@ const NIVEL = ['bg-borda', 'bg-heat-1', 'bg-heat-2', 'bg-heat-3', 'bg-heat-4'] a
 /** 07 · GitHub: 8 números do último ano + grade de 53 semanas (front/CLAUDE.md, "Card do GitHub"). */
 export function GitHub() {
   const { t, i18n } = useTranslation()
+  const { ref, visto } = useVisto<HTMLDivElement>()
   const diaMes = (iso: string) => dataCurta(i18n, iso, false)
   const diaMesAno = (iso: string) => dataCurta(i18n, iso)
   // 2026-12-22 é terça; serve de base para o nome do dia da semana.
@@ -87,20 +91,24 @@ export function GitHub() {
         </dl>
 
         <div className="flex flex-col gap-3">
-          <div className="overflow-x-auto">
+          <Rolavel rotulo={t('inicio.github.areaGrade')} comecarNoFim className="pb-2">
             <div
+              ref={ref}
+              data-visto={visto}
               role="img"
               aria-label={t('inicio.github.rotuloGrade', { total: GITHUB.contribuicoes })}
-              className="grid min-w-[640px] grid-flow-col grid-cols-[repeat(53,minmax(0,1fr))] grid-rows-7 gap-[3px]"
+              className="cascata grid min-w-[640px] grid-cols-[repeat(53,minmax(0,1fr))] gap-[3px]"
             >
-              {HEATMAP.flatMap((semana, s) =>
-                semana.map((nivel, d) => (
-                  // A grade é fixa (sem reordenar), então posição serve de chave.
-                  <span key={`${s}-${d}`} className={cn('aspect-square', NIVEL[nivel])} />
-                )),
-              )}
+              {/* A grade é fixa (sem reordenar), então posição serve de chave. */}
+              {HEATMAP.map((semana, s) => (
+                <span key={s} className="cascata-coluna grid gap-[3px]" style={{ '--coluna': s } as CSSProperties}>
+                  {semana.map((nivel, d) => (
+                    <span key={d} className={cn('aspect-square', NIVEL[nivel])} />
+                  ))}
+                </span>
+              ))}
             </div>
-          </div>
+          </Rolavel>
           <div aria-hidden className="t-mono-micro flex items-center justify-end gap-1.5 text-texto-suave">
             <span className="mr-1">{t('inicio.github.menos')}</span>
             {NIVEL.map((classe) => (
