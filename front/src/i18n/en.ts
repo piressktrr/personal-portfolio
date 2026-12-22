@@ -83,4 +83,22 @@ export const en: Recursos = {
   provisorio: {
     emConstrucao: 'The content of this section comes in the next step.',
   },
+  ascii: {
+    figura: 'Illustration: mascots of technologies I use, drawn with characters.',
+    console: 'Hi! Glad you looked under the hood.',
+    naoEncontrada: {
+      ilustracao: 'Illustration: a computer with no signal, its cable unplugged and a cat next to it.',
+      semSinal: 'NO SIGNAL · 404',
+      legenda: "YOUR SIDE · ADDRESS DOESN'T EXIST",
+      terminal: '# the cat pulled the plug',
+      irParaBlog: 'Go to the blog',
+    },
+    servidor: {
+      ilustracao: 'Illustration: a smoking server with a dog on call next to it.',
+      legenda: 'MY SIDE · THE SERVER IS DOWN',
+      terminalPanico: 'server down',
+      terminalCachorro: 'dog on call: already on it',
+      codigoDoErro: 'Error code: {{codigo}} · {{data}}',
+    },
+  },
 }

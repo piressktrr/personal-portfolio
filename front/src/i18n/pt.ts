@@ -84,6 +84,24 @@ export const pt = {
   provisorio: {
     emConstrucao: 'Conteúdo desta seção entra na próxima etapa.',
   },
+  ascii: {
+    figura: 'Ilustração: mascotes de tecnologias que eu uso, desenhados com caracteres.',
+    console: 'Oi! Que bom que você veio olhar por dentro.',
+    naoEncontrada: {
+      ilustracao: 'Ilustração: um computador sem sinal, com o cabo fora da tomada e um gato ao lado.',
+      semSinal: 'SEM SINAL · 404',
+      legenda: 'SEU LADO · O ENDEREÇO NÃO EXISTE',
+      terminal: '# o gato puxou o cabo da tomada',
+      irParaBlog: 'Ir para o blog',
+    },
+    servidor: {
+      ilustracao: 'Ilustração: um servidor soltando fumaça, com um cachorro de plantão ao lado.',
+      legenda: 'MEU LADO · O SERVIDOR CAIU',
+      terminalPanico: 'servidor caiu',
+      terminalCachorro: 'cachorro de plantão: já está olhando',
+      codigoDoErro: 'Código do erro: {{codigo}} · {{data}}',
+    },
+  },
 }
 
 /** Formato dos textos: o inglês precisa ter as mesmas chaves. */
