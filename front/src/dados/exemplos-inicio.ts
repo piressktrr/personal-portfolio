@@ -7,12 +7,6 @@ import type { Status } from '@/componentes/ui/BadgeStatus'
  * Projetos e números do GitHub depois vêm da API (RN-07, RN-08).
  */
 
-/** Caminhos do currículo provisório, um por idioma (combinado com a frente telas-paginas). */
-export const CURRICULO = {
-  pt: '/curriculo/pedro-pires-pt.pdf',
-  en: '/curriculo/pedro-pires-en.pdf',
-} as const
-
 export interface ItemStack {
   nome: string
   logo: IdLogo
@@ -74,7 +68,7 @@ export interface ProjetoExemplo {
   /** A primeira é a tecnologia principal (tag preenchida). */
   tags: string[]
   repositorio: string
-  /** Projetos com simulação: a frente "demos" entrega o componente; aqui só o espaço. */
+  /** Só nos projetos com simulação (componentes/demos). */
   demo?: 'bilheteria' | 'servidor-fila'
 }
 

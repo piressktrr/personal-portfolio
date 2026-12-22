@@ -40,7 +40,7 @@ export function Stack() {
         ))}
         <p aria-hidden className="t-mono-codigo flex items-center gap-3 text-destaque">
           {PROMPT}
-          <span data-slot="cursor-terminal" className="inline-block h-4 w-2.5 bg-destaque" />
+          <span data-slot="cursor-terminal" className="cursor-terminal inline-block h-4 w-2.5 bg-destaque" />
         </p>
       </div>
     </div>

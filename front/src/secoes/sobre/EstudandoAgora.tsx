@@ -27,6 +27,7 @@ export function EstudandoAgora() {
           return (
             <CartaoSobre
               key={id}
+              ordem={i}
               topo={
                 <p className="t-mono-rotulo text-texto-suave">
                   {t('sobrePagina.temas.rotulo', {

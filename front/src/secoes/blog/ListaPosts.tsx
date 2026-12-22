@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { CardPost } from '@/componentes/post/CardPost'
 import { Botao } from '@/componentes/ui/Botao'
 import type { PostResumo } from '@/dados/exemplos'
+import { Surgir } from '@/movimento'
 
 const POR_VEZ = 5
 
@@ -26,9 +27,11 @@ export function ListaPosts({ posts }: { posts: PostResumo[] }) {
   return (
     <>
       <ul ref={lista}>
-        {posts.slice(0, visiveis).map((post) => (
+        {posts.slice(0, visiveis).map((post, i) => (
           <li key={post.slug}>
-            <CardPost post={post} />
+            <Surgir ordem={i % POR_VEZ}>
+              <CardPost post={post} />
+            </Surgir>
           </li>
         ))}
       </ul>

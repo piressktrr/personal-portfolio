@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { CabecalhoSecao } from '@/componentes/layout/CabecalhoSecao'
 import { Secao } from '@/componentes/layout/Secao'
 import type { IdSecao } from '@/dados/navegacao'
+import { Surgir } from '@/movimento'
 import { Contato } from '@/secoes/inicio/Contato'
 import { Experiencia, Formacao } from '@/secoes/inicio/Formacao'
 import { GitHub } from '@/secoes/inicio/GitHub'
@@ -13,17 +14,40 @@ import { SobreResumo } from '@/secoes/inicio/SobreResumo'
 import { Stack } from '@/secoes/inicio/Stack'
 import { Topo } from '@/secoes/inicio/Topo'
 
-/** Conteúdo de cada seção, na ordem do menu 01 → 09 (dados/navegacao.ts). */
+/**
+ * Conteúdo de cada seção, na ordem do menu 01 → 09 (dados/navegacao.ts).
+ * As listas (projetos, linha do tempo, princípios) fazem cada item surgir por conta própria.
+ */
 const CONTEUDO: Record<IdSecao, () => ReactNode> = {
-  sobre: () => <SobreResumo />,
-  stack: () => <Stack />,
+  sobre: () => (
+    <Surgir>
+      <SobreResumo />
+    </Surgir>
+  ),
+  stack: () => (
+    <Surgir>
+      <Stack />
+    </Surgir>
+  ),
   projetos: () => <Projetos />,
   formacao: () => <Formacao />,
   experiencia: () => <Experiencia />,
   principios: () => <Principios />,
-  github: () => <GitHub />,
-  infraestrutura: () => <Infraestrutura />,
-  contato: () => <Contato />,
+  github: () => (
+    <Surgir>
+      <GitHub />
+    </Surgir>
+  ),
+  infraestrutura: () => (
+    <Surgir>
+      <Infraestrutura />
+    </Surgir>
+  ),
+  contato: () => (
+    <Surgir>
+      <Contato />
+    </Surgir>
+  ),
 }
 
 /** Página principal: topo + as 9 seções. */

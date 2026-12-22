@@ -16,3 +16,9 @@ export const site = {
   /** Data provisória do último sync com o GitHub; depois vem da API (RN-07). */
   ultimoSync: '2026-12-20',
 } as const
+
+/** Currículo provisório, um PDF por idioma. */
+export const CURRICULO = {
+  pt: '/curriculo/pedro-pires-pt.pdf',
+  en: '/curriculo/pedro-pires-en.pdf',
+} as const

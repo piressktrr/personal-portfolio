@@ -1,4 +1,5 @@
 import { PROJETOS } from '@/dados/exemplos-inicio'
+import { Surgir } from '@/movimento'
 import { CardProjeto } from './CardProjeto'
 import { NotaSincronizacao } from './NotaSincronizacao'
 
@@ -9,7 +10,9 @@ export function Projetos() {
       <ul className="flex flex-col gap-8 md:gap-10">
         {PROJETOS.map((projeto) => (
           <li key={projeto.id}>
-            <CardProjeto projeto={projeto} />
+            <Surgir>
+              <CardProjeto projeto={projeto} />
+            </Surgir>
           </li>
         ))}
       </ul>

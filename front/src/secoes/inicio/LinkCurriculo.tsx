@@ -3,7 +3,7 @@ import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { estilosBotao } from '@/componentes/ui/estilos-botao'
 import { cn } from '@/lib/cn'
-import { CURRICULO } from '@/dados/exemplos-inicio'
+import { CURRICULO } from '@/dados/site'
 
 /** Download do currículo no idioma ativo (PDF provisório em public/curriculo/). */
 export function LinkCurriculo({ children, className }: { children: ReactNode; className?: string }) {

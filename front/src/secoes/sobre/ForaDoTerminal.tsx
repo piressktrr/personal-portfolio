@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Secao } from '@/componentes/layout/Secao'
 import { LinkTexto } from '@/componentes/ui/LinkTexto'
 import { estilosBotao } from '@/componentes/ui/estilos-botao'
+import { CURRICULO } from '@/dados/site'
 import { CabecalhoSobre } from './CabecalhoSobre'
 import { CartaoSobre } from './CartaoSobre'
 
@@ -14,8 +15,7 @@ const GOSTOS = [
 
 export function ForaDoTerminal() {
   const { t, i18n } = useTranslation()
-  // Os PDFs provisórios entram pela frente telas-home, em public/curriculo.
-  const curriculo = `/curriculo/pedro-pires-${i18n.language === 'en' ? 'en' : 'pt'}.pdf`
+  const curriculo = i18n.resolvedLanguage === 'en' ? CURRICULO.en : CURRICULO.pt
   return (
     <Secao rotuloId="titulo-foraDoTerminal">
       <CabecalhoSobre
@@ -24,9 +24,10 @@ export function ForaDoTerminal() {
         destaque={t('sobre.foraDoTerminal.destaque')}
       />
       <ul className="grid gap-4 md:grid-cols-3 md:gap-6">
-        {GOSTOS.map(({ id, Icone }) => (
+        {GOSTOS.map(({ id, Icone }, i) => (
           <CartaoSobre
             key={id}
+            ordem={i}
             topo={<Icone aria-hidden className="size-6 text-destaque" />}
             titulo={t(`sobrePagina.gostos.${id}.titulo`)}
             texto={t(`sobrePagina.gostos.${id}.texto`)}
