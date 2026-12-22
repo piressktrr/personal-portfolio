@@ -1,13 +1,12 @@
 import { useTranslation } from 'react-i18next'
+import { LogoAscii } from '@/ascii/LogoAscii'
 import { Assinatura } from '@/componentes/marca/Assinatura'
-import { LogoPP } from '@/componentes/marca/LogoPP'
 import { LinkTexto } from '@/componentes/ui/LinkTexto'
 import { site } from '@/dados/site'
 
 /**
  * Rodapé (DESIGN.md, seção 7): assinatura + nota de sincronização semanal, links
- * e o logo PP no canto direito. O logo em ASCII entra na frente de ASCII
- * (front/prototipos/ascii); até lá fica o SVG no mesmo lugar.
+ * e o logo PP em ASCII no canto direito (embaixo dos links no celular).
  */
 export function Rodape() {
   const { t, i18n } = useTranslation()
@@ -45,7 +44,7 @@ export function Rodape() {
           </ul>
         </nav>
         <div data-slot="logo-ascii" className="self-start lg:self-end">
-          <LogoPP className="h-24 w-auto" />
+          <LogoAscii />
         </div>
       </div>
     </footer>
