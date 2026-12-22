@@ -65,11 +65,10 @@ export const en: Recursos = {
     voltar: 'Back to the blog',
   },
   erros: {
-    naoEncontrada: { codigo: '404', titulo: 'Signal lost', texto: "This page doesn't exist or has moved." },
+    naoEncontrada: { codigo: '404', titulo: 'signal lost', texto: "This address doesn't exist or has moved. The rest of the site is still up." },
     servidor: {
-      codigo: '50X',
-      titulo: 'Server down',
-      texto: "The server didn't respond. A deploy may be running or the VM may be restarting.",
+      titulo: 'server down',
+      texto: "The portfolio server didn't respond (error 500, 502, 503 or 504). A deploy may be running or the VM may be restarting. Try again in a few seconds.",
       tentarDeNovo: 'Try again',
     },
     voltarInicio: 'Back to the start',

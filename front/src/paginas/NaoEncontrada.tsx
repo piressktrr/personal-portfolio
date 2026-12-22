@@ -1,24 +1,39 @@
+import { ArrowRight } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { Link } from 'react-router'
-import { Secao } from '@/componentes/layout/Secao'
+import { Link, useLocation } from 'react-router'
+import { IlustracaoErro404 } from '@/ascii/IlustracaoErro404'
+import { TelaErro } from '@/ascii/TelaErro'
+import { LinkTexto } from '@/componentes/ui/LinkTexto'
 import { estilosBotao } from '@/componentes/ui/estilos-botao'
+import { site } from '@/dados/site'
 
-/** 404. A ilustração animada (gato que puxou o cabo) entra na frente de ASCII. */
+const MAX_CAMINHO = 24
+
+/** 404: o computador de quem visita perdeu o sinal, porque o gato puxou o cabo. */
 export function NaoEncontrada() {
   const { t } = useTranslation()
+  const { pathname } = useLocation()
+  const caminho = pathname.length > MAX_CAMINHO ? `${pathname.slice(0, MAX_CAMINHO - 1)}…` : pathname
+
   return (
-    <Secao className="border-t-0">
-      <div data-slot="ilustracao-erro" />
-      <div className="flex flex-col gap-6">
-        <p className="t-display-xl text-destaque">{t('erros.naoEncontrada.codigo')}</p>
-        <h1 className="t-serif-destaque text-texto">{t('erros.naoEncontrada.titulo')}</h1>
-        <p className="t-corpo-l max-w-(--layout-texto) text-texto-suave">{t('erros.naoEncontrada.texto')}</p>
-        <div>
-          <Link to="/" className={estilosBotao({ estilo: 'primario' })}>
-            {t('erros.voltarInicio')}
-          </Link>
-        </div>
+    <TelaErro
+      ilustracao={<IlustracaoErro404 />}
+      terminal={[
+        { texto: `$ curl -f ${site.dominio}${caminho}` },
+        { texto: 'curl: (22) The requested URL returned error: 404', erro: true },
+        { texto: t('ascii.naoEncontrada.terminal') },
+      ]}
+      codigo={t('erros.naoEncontrada.codigo')}
+      titulo={t('erros.naoEncontrada.titulo')}
+      texto={t('erros.naoEncontrada.texto')}
+    >
+      <div className="flex flex-wrap items-center gap-x-6 gap-y-5">
+        <Link to="/" className={estilosBotao({ estilo: 'primario' })}>
+          {t('erros.voltarInicio')}
+          <ArrowRight aria-hidden />
+        </Link>
+        <LinkTexto para="/blog">{t('ascii.naoEncontrada.irParaBlog')}</LinkTexto>
       </div>
-    </Secao>
+    </TelaErro>
   )
 }

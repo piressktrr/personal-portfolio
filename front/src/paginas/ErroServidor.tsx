@@ -1,29 +1,53 @@
+import { RefreshCw } from 'lucide-react'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link } from 'react-router'
-import { Secao } from '@/componentes/layout/Secao'
+import { isRouteErrorResponse, useRouteError, useSearchParams } from 'react-router'
+import { IlustracaoErro50X } from '@/ascii/IlustracaoErro50X'
+import { TelaErro } from '@/ascii/TelaErro'
 import { Botao } from '@/componentes/ui/Botao'
-import { estilosBotao } from '@/componentes/ui/estilos-botao'
+import { LinkTexto } from '@/componentes/ui/LinkTexto'
 
-/**
- * Tela 50X: servidor ou API sem resposta (deploy, VM reiniciando) e erro inesperado de página.
- * A ilustração (cachorro ao lado do rack) entra na frente de ASCII.
- */
+const CODIGOS = [500, 502, 503, 504]
+const CODIGO_PADRAO = 503
+
+/** Código vindo da resposta da rota ou de /erro?codigo=502; fora da lista, 503. */
+function useCodigo(): number {
+  const erro = useRouteError()
+  const [busca] = useSearchParams()
+  const codigo = isRouteErrorResponse(erro) ? erro.status : Number(busca.get('codigo'))
+  return CODIGOS.includes(codigo) ? codigo : CODIGO_PADRAO
+}
+
+/** Tela 50X: servidor ou API sem resposta (deploy, VM reiniciando) e erro inesperado de página. */
 export function ErroServidor() {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
+  const codigo = useCodigo()
+  const [momento] = useState(() => new Date())
+  const data = new Intl.DateTimeFormat(i18n.resolvedLanguage === 'en' ? 'en' : 'pt-BR', {
+    dateStyle: 'short',
+    timeStyle: 'short',
+  }).format(momento)
+
   return (
-    <Secao className="border-t-0">
-      <div data-slot="ilustracao-erro" />
-      <div className="flex flex-col gap-6">
-        <p className="t-display-xl text-destaque">{t('erros.servidor.codigo')}</p>
-        <h1 className="t-serif-destaque text-texto">{t('erros.servidor.titulo')}</h1>
-        <p className="t-corpo-l max-w-(--layout-texto) text-texto-suave">{t('erros.servidor.texto')}</p>
-        <div className="flex flex-wrap gap-4">
-          <Botao onClick={() => window.location.reload()}>{t('erros.servidor.tentarDeNovo')}</Botao>
-          <Link to="/" className={estilosBotao({ estilo: 'secundario' })}>
-            {t('erros.voltarInicio')}
-          </Link>
-        </div>
+    <TelaErro
+      ilustracao={<IlustracaoErro50X codigo={codigo} />}
+      terminal={[
+        { texto: `[${codigo}.00] Kernel panic - not syncing: ${t('ascii.servidor.terminalPanico')}`, erro: true },
+        { texto: `[${codigo}.01] ${t('ascii.servidor.terminalCachorro')}` },
+        { texto: `[${codigo}.02] ---[ end Kernel panic ]---` },
+      ]}
+      codigo={String(codigo)}
+      titulo={t('erros.servidor.titulo')}
+      texto={t('erros.servidor.texto')}
+    >
+      <div className="flex flex-wrap items-center gap-x-6 gap-y-5">
+        <Botao onClick={() => window.location.reload()}>
+          {t('erros.servidor.tentarDeNovo')}
+          <RefreshCw aria-hidden />
+        </Botao>
+        <LinkTexto para="/">{t('erros.voltarInicio')}</LinkTexto>
       </div>
-    </Secao>
+      <p className="t-mono-micro text-texto-suave">{t('ascii.servidor.codigoDoErro', { codigo, data })}</p>
+    </TelaErro>
   )
 }

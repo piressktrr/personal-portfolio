@@ -66,11 +66,10 @@ export const pt = {
     voltar: 'Voltar para o blog',
   },
   erros: {
-    naoEncontrada: { codigo: '404', titulo: 'Sinal perdido', texto: 'Essa página não existe ou mudou de endereço.' },
+    naoEncontrada: { codigo: '404', titulo: 'sinal perdido', texto: 'Esse endereço não existe ou mudou de lugar. O resto do site continua no ar.' },
     servidor: {
-      codigo: '50X',
-      titulo: 'Servidor fora do ar',
-      texto: 'O servidor não respondeu. Pode ser um deploy em andamento ou a VM reiniciando.',
+      titulo: 'servidor fora do ar',
+      texto: 'O servidor do portfólio não respondeu (erros 500, 502, 503 ou 504). Pode ser um deploy em andamento ou a VM reiniciando. Tente de novo em alguns segundos.',
       tentarDeNovo: 'Tentar de novo',
     },
     voltarInicio: 'Voltar para o início',
