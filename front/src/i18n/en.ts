@@ -83,4 +83,13 @@ export const en: Recursos = {
   provisorio: {
     emConstrucao: 'The content of this section comes in the next step.',
   },
+  movimento: {
+    boot: {
+      monitor: 'warming up the phosphor monitor',
+      stack: 'mounting ~/stack',
+      secoes: 'checking 9 sections',
+      pronto: 'ready. welcome.',
+      pular: 'Skip',
+    },
+  },
 }

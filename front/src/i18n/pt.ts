@@ -84,6 +84,15 @@ export const pt = {
   provisorio: {
     emConstrucao: 'Conteúdo desta seção entra na próxima etapa.',
   },
+  movimento: {
+    boot: {
+      monitor: 'ligando o monitor de fósforo',
+      stack: 'montando ~/stack',
+      secoes: 'conferindo 9 seções',
+      pronto: 'pronto. boas-vindas.',
+      pular: 'Pular',
+    },
+  },
 }
 
 /** Formato dos textos: o inglês precisa ter as mesmas chaves. */
