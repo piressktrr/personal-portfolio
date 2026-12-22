@@ -1,0 +1,170 @@
+/*
+ * Tokens do design system (front/DESIGN.md, apêndice).
+ * Tema = data-tema no <html>; contexto (escuro | claro) = data-contexto no <html>.
+ * Componentes só leem --cor-*. Ao mudar um valor, mude também o DESIGN.md e o Figma.
+ */
+/* Tema: valores por direção (--secao-* guardados, sem uso) */
+:root,
+[data-tema="fosforo-ambar"] {
+  --secao-1: #ECE6D9;
+  --secao-2: #BDB5A6;
+  --secao-3: #2C2A25;
+  --secao-4: #171612;
+  --secao-5: #080807;
+  --claro-fundo: #ECE6D9;
+  --claro-superficie: #F5F0E6;
+  --claro-texto: #171612;
+  --claro-texto-suave: #5E584C;
+  --claro-borda: #CFC8B9;
+  --claro-destaque: #A34A08;
+  --claro-destaque-hover: #8F4207;
+  --claro-sobre-destaque: #ECE6D9;
+  --escuro-fundo: #080807;
+  --escuro-superficie: #171612;
+  --escuro-texto: #ECE6D9;
+  --escuro-texto-suave: #A39C8D;
+  --escuro-borda: #3A372F;
+  --escuro-destaque: #FFA630;
+  --escuro-destaque-hover: #FFC067;
+  --escuro-sobre-destaque: #080807;
+  --pastel-a: #FFB7C5;
+  --pastel-b: #A7E3E8;
+  --status-concluido: #9BD36B;
+  --status-em-andamento: #FFA630;
+  --status-pausado: #F2D06B;
+  --status-planejado: #A7E3E8;
+  --status-erro: #E5534B;
+  --claro-status-concluido: #456F21;
+  --claro-status-em-andamento: #A34A08;
+  --claro-status-pausado: #79611C;
+  --claro-status-planejado: #1F6F75;
+  --claro-status-erro: #B9332B;
+  --claro-borda-controle: #857C6A;
+}
+[data-tema="kanagawa"] {
+  --secao-1: #F2ECBC;
+  --secao-2: #DCD7BA;
+  --secao-3: #223249;
+  --secao-4: #1F1F28;
+  --secao-5: #16161D;
+  --claro-fundo: #F2ECBC;
+  --claro-superficie: #F9F5D7;
+  --claro-texto: #1F1F28;
+  --claro-texto-suave: #545464;
+  --claro-borda: #D5CEA3;
+  --claro-destaque: #C34043;
+  --claro-destaque-hover: #A12E31;
+  --claro-sobre-destaque: #F2ECBC;
+  --escuro-fundo: #16161D;
+  --escuro-superficie: #1F1F28;
+  --escuro-texto: #DCD7BA;
+  --escuro-texto-suave: #9A9888;
+  --escuro-borda: #363646;
+  --escuro-destaque: #FFA066;
+  --escuro-destaque-hover: #FFB98C;
+  --escuro-sobre-destaque: #16161D;
+  --pastel-a: #D27E99;
+  --pastel-b: #7E9CD8;
+  --status-concluido: #98BB6C;
+  --status-em-andamento: #FFA066;
+  --status-pausado: #E6C384;
+  --status-planejado: #7E9CD8;
+  --status-erro: #E46876;
+  --claro-status-concluido: #556F33;
+  --claro-status-em-andamento: #9D5225;
+  --claro-status-pausado: #85611F;
+  --claro-status-planejado: #3964BB;
+  --claro-status-erro: #C12D3E;
+  --claro-borda-controle: #857C5A;
+}
+[data-tema="cidade-na-nevoa"] {
+  --secao-1: #DDE2DA;
+  --secao-2: #B9C6BC;
+  --secao-3: #3E4C47;
+  --secao-4: #1E2624;
+  --secao-5: #0C100F;
+  --claro-fundo: #DDE2DA;
+  --claro-superficie: #E8ECE5;
+  --claro-texto: #1E2624;
+  --claro-texto-suave: #56645E;
+  --claro-borda: #C3CCC4;
+  --claro-destaque: #B4532A;
+  --claro-destaque-hover: #8E3F1E;
+  --claro-sobre-destaque: #DDE2DA;
+  --escuro-fundo: #0C100F;
+  --escuro-superficie: #1E2624;
+  --escuro-texto: #DDE2DA;
+  --escuro-texto-suave: #8FA197;
+  --escuro-borda: #2C3834;
+  --escuro-destaque: #E07A3F;
+  --escuro-destaque-hover: #EB9461;
+  --escuro-sobre-destaque: #0C100F;
+  --pastel-a: #B7D3C0;
+  --pastel-b: #C9C2E0;
+  --status-concluido: #7FB08C;
+  --status-em-andamento: #E07A3F;
+  --status-pausado: #D9B46A;
+  --status-planejado: #C9C2E0;
+  --status-erro: #D2665A;
+  --claro-status-concluido: #41694C;
+  --claro-status-em-andamento: #964D23;
+  --claro-status-pausado: #7A5C1F;
+  --claro-status-planejado: #6754A5;
+  --claro-status-erro: #AA3B2E;
+  --claro-borda-controle: #73807A;
+}
+
+/* Fontes por direção */
+:root, [data-tema="fosforo-ambar"] { --fonte-display: "Anton"; --peso-display: 400; --fonte-serif: "DM Serif Display"; --fonte-mono: "Share Tech Mono"; --fonte-corpo: "Inter"; --fonte-botao: "Share Tech Mono"; --peso-botao: 400; --raio-pequeno: 0px; --raio-medio: 0px; --raio-grande: 2px; --raio-pilula: 2px; }
+[data-tema="kanagawa"] { --fonte-display: "Barlow Condensed"; --peso-display: 900; --fonte-serif: "DM Serif Display"; --fonte-mono: "IBM Plex Mono"; --fonte-corpo: "IBM Plex Sans"; --fonte-botao: "IBM Plex Sans"; --peso-botao: 600; --raio-pequeno: 4px; --raio-medio: 8px; --raio-grande: 14px; --raio-pilula: 999px; }
+[data-tema="cidade-na-nevoa"] { --fonte-display: "Archivo Narrow"; --peso-display: 700; --fonte-serif: "Newsreader"; --fonte-mono: "Share Tech Mono"; --fonte-corpo: "Archivo"; --fonte-botao: "Archivo"; --peso-botao: 600; --raio-pequeno: 2px; --raio-medio: 4px; --raio-grande: 6px; --raio-pilula: 999px; }
+
+/* Heatmap: destaque com opacidade */
+:root {
+  --claro-heat-1: color-mix(in srgb, var(--claro-destaque) 25%, transparent);
+  --claro-heat-2: color-mix(in srgb, var(--claro-destaque) 45%, transparent);
+  --claro-heat-3: color-mix(in srgb, var(--claro-destaque) 70%, transparent);
+  --claro-heat-4: var(--claro-destaque);
+  --escuro-heat-1: color-mix(in srgb, var(--escuro-destaque) 25%, transparent);
+  --escuro-heat-2: color-mix(in srgb, var(--escuro-destaque) 45%, transparent);
+  --escuro-heat-3: color-mix(in srgb, var(--escuro-destaque) 70%, transparent);
+  --escuro-heat-4: var(--escuro-destaque);
+}
+
+/* Contexto: escuro é o padrão; claro é o tema claro do site inteiro */
+:root, [data-contexto="escuro"] {
+  --cor-fundo: var(--escuro-fundo); --cor-superficie: var(--escuro-superficie);
+  --cor-texto: var(--escuro-texto); --cor-texto-suave: var(--escuro-texto-suave);
+  --cor-borda: var(--escuro-borda); --cor-destaque: var(--escuro-destaque);
+  --cor-destaque-hover: var(--escuro-destaque-hover); --cor-sobre-destaque: var(--escuro-sobre-destaque);
+  --cor-heat-1: var(--escuro-heat-1); --cor-heat-2: var(--escuro-heat-2); --cor-heat-3: var(--escuro-heat-3); --cor-heat-4: var(--escuro-heat-4);
+  --cor-status-concluido: var(--status-concluido); --cor-status-em-andamento: var(--status-em-andamento); --cor-status-pausado: var(--status-pausado); --cor-status-planejado: var(--status-planejado); --cor-status-erro: var(--status-erro);
+  --cor-borda-controle: var(--escuro-texto-suave); --cor-figura: var(--escuro-destaque);
+  --cor-marca-1: #E8A33D; --cor-marca-2: #EDE3CF;
+  color-scheme: dark;
+}
+/* Depois do escuro: :root e [data-contexto] têm a mesma especificidade, vence o último. */
+[data-contexto="claro"] {
+  --cor-fundo: var(--claro-fundo); --cor-superficie: var(--claro-superficie);
+  --cor-texto: var(--claro-texto); --cor-texto-suave: var(--claro-texto-suave);
+  --cor-borda: var(--claro-borda); --cor-destaque: var(--claro-destaque);
+  --cor-destaque-hover: var(--claro-destaque-hover); --cor-sobre-destaque: var(--claro-sobre-destaque);
+  --cor-heat-1: var(--claro-heat-1); --cor-heat-2: var(--claro-heat-2); --cor-heat-3: var(--claro-heat-3); --cor-heat-4: var(--claro-heat-4);
+  --cor-status-concluido: var(--claro-status-concluido); --cor-status-em-andamento: var(--claro-status-em-andamento); --cor-status-pausado: var(--claro-status-pausado); --cor-status-planejado: var(--claro-status-planejado); --cor-status-erro: var(--claro-status-erro);
+  --cor-borda-controle: var(--claro-borda-controle); --cor-figura: var(--claro-texto);
+  --cor-marca-1: var(--claro-destaque); --cor-marca-2: var(--claro-texto);
+  color-scheme: light;
+}
+
+/* Medidas */
+:root {
+  --espaco-0: 0; --espaco-1: 4px; --espaco-2: 8px; --espaco-3: 12px; --espaco-4: 16px; --espaco-5: 24px;
+  --espaco-6: 32px; --espaco-7: 48px; --espaco-8: 64px; --espaco-9: 96px; --espaco-10: 128px; --espaco-11: 192px;
+  --borda-fina: 1px; --borda-grossa: 2px;
+  --layout-conteudo: 1200px; --layout-texto: 680px;
+  --movimento-instantaneo: 80ms; --movimento-rapido: 160ms; --movimento-base: 240ms; --movimento-lento: 420ms; --movimento-entrada: 900ms;
+  --curva-saida: cubic-bezier(0.2, 0.8, 0.2, 1); --curva-entrada: cubic-bezier(0.6, 0, 0.8, 0.2);
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --movimento-instantaneo: 0ms; --movimento-rapido: 0ms; --movimento-base: 0ms; --movimento-lento: 0ms; --movimento-entrada: 0ms; }
+}
