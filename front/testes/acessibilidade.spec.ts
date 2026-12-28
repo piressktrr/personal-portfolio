@@ -12,6 +12,7 @@ for (const tema of ['escuro', 'claro'] as const) {
       await rolarTudo(page)
       await page.waitForTimeout(1200) // fim das transições de entrada
       const { violations } = await new AxeBuilder({ page })
+        .exclude('.logo-ascii') // logotipo decorativo: a WCAG 1.4.3 não exige contraste, e a onda de brilho o reduz por instantes
         .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'])
         .analyze()
       expect(violations.map((v) => ({ regra: v.id, onde: v.nodes.map((n) => n.target.join(' ')) }))).toEqual([])
