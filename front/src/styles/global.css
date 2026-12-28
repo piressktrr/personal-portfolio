@@ -2,6 +2,9 @@
 @import './fontes.css';
 @import './tokens.css';
 
+/* Notebook: tela larga e baixa. O topo encolhe para os botões aparecerem sem rolar. */
+@custom-variant tela-baixa (@media (width >= 75rem) and (height < 60rem));
+
 /*
  * Tailwind lê os tokens do DESIGN.md, sem duplicar valores.
  * Ex.: bg-fundo, text-texto-suave, border-borda-controle, font-display.
